@@ -11,7 +11,10 @@ if (cmp) {
 const lb = document.getElementById('lb');
 const lbImg = lb.querySelector('img');
 document.querySelectorAll('.zoom img, .strip img').forEach(img => {
-  img.addEventListener('click', () => { lbImg.src = img.src; lbImg.alt = img.alt; lb.hidden = false; });
+  img.tabIndex = 0;
+  const open = () => { lbImg.src = img.src; lbImg.alt = img.alt; lb.hidden = false; lb.querySelector('button').focus(); };
+  img.addEventListener('click', open);
+  img.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
 });
 lb.addEventListener('click', () => { lb.hidden = true; });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.hidden = true; });
@@ -27,4 +30,4 @@ document.querySelectorAll('main section[id]').forEach(s => io.observe(s));
 
 // 스크롤 등장
 const rv = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); } }), { threshold: .12 });
-document.querySelectorAll('.sec > *').forEach(el => { el.classList.add('rv'); rv.observe(el); });
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.sec > *').forEach(el => { el.classList.add('rv'); rv.observe(el); });

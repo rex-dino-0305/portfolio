@@ -203,3 +203,7 @@ figure figcaption{font-size:13px;color:var(--dim);padding:8px 12px;border-top:1p
 .meta dt{font-size:12px;color:var(--dim);font-weight:700;letter-spacing:.04em}
 .meta dd{color:var(--ink);margin-top:2px}
 @media (max-width:620px){.meta{grid-template-columns:1fr 1fr}.meta div:nth-child(3){border-left:0}.meta div:nth-child(n+3){border-top:1px solid var(--line)}}
+
+.sub-h{font-size:20px;margin:48px 0 16px;letter-spacing:-.02em}
+.eco .card h3{margin-top:6px}
+.zoom img{outline-offset:3px}
