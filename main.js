@@ -91,13 +91,13 @@ $$('[data-ach]').forEach(a => a.addEventListener('click', () => unlock(a.dataset
 let started = false;
 function start(target) {
   if (!started) { started = true; document.body.classList.add('started'); document.body.classList.remove('booting'); unlock('start'); }
-  if (target) document.querySelector(target)?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+  if (target) show(target);
 }
 const menu = $$('.mi'); let sel = 0; menu[0].classList.add('sel');
 menu.forEach((m, i) => m.addEventListener('mouseenter', () => { menu[sel].classList.remove('sel'); sel = i; m.classList.add('sel'); beep(440, .04); }));
 $$('[data-start]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); beep(880, .1); start(a.getAttribute('href')); }));
 document.addEventListener('keydown', e => {
-  if (started || e.target.closest('input,textarea')) return;
+  if (started || e.target.closest?.('input,textarea')) return;
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
     e.preventDefault(); menu[sel].classList.remove('sel');
     sel = (sel + (e.key === 'ArrowDown' ? 1 : menu.length - 1)) % menu.length;
@@ -105,7 +105,8 @@ document.addEventListener('keydown', e => {
   } else if (e.key === 'Enter' && !e.target.closest('a,button')) { e.preventDefault(); menu[sel].click(); }
 });
 // 스크롤로 내려가도 게임이 시작된다
-addEventListener('scroll', () => { if (!started && scrollY > innerHeight * .35) start(); }, { passive: true });
+// 타이틀에서 휠을 내리면 새 게임으로 들어간다
+$('#start').addEventListener('wheel', e => { if (e.deltaY > 30 && $('#start').classList.contains('on')) start('#fit'); }, { passive: true });
 
 // 점프: 게임에는 없지만 여기서는 된다
 $('.hero-sprite').addEventListener('click', e => {
@@ -146,28 +147,27 @@ const secs = $$('main section.sec');
 const links = $$('.hud-nav a');
 const qItems = $$('.quest li');
 let lv = 1;
-function onScroll() {
-  const h = document.documentElement.scrollHeight - innerHeight;
-  const p = Math.max(0, Math.min(1, scrollY / h));
+function setXP(idx) {
+  const p = idx / (SCREENS.length - 1);
   xpFill.style.width = (p * 100).toFixed(1) + '%';
   xpTxt.textContent = Math.round(p * 100) + '%';
-  // 보스 공략 진행도
-  const ab = $('#abrel').getBoundingClientRect();
-  const k = Math.max(0, Math.min(1, (innerHeight * .6 - ab.top) / ab.height));
+}
+function bossHP() {
+  const ab = $('#abrel'), max = ab.scrollHeight - ab.clientHeight;
+  const k = max > 0 ? Math.min(1, ab.scrollTop / max) : 1;
   $('#bosshp').style.width = ((1 - k) * 100).toFixed(0) + '%';
 }
-addEventListener('scroll', onScroll, { passive: true }); onScroll();
+$('#abrel').addEventListener('scroll', bossHP, { passive: true });
 
 const lvBox = $('#lvup');
-const secIO = new IntersectionObserver(es => es.forEach(e => {
-  if (!e.isIntersecting) return;
-  const id = e.target.id;
+function arrive(sec) {
+  const id = sec.id;
   links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + id));
   qItems.forEach(q => q.classList.toggle('cur', q.dataset.q === id && !q.classList.contains('done')));
-  const n = +e.target.dataset.lv;
+  const n = +sec.dataset.lv;
   if (n > lv && started) {
     lv = n; $('#lv').textContent = lv;
-    lvBox.querySelector('span').textContent = `LV.${lv} · ${e.target.dataset.name}`;
+    lvBox.querySelector('span').textContent = `LV.${lv} · ${sec.dataset.name}`;
     lvBox.classList.remove('go'); void lvBox.offsetWidth; lvBox.classList.add('go');
     jingle([523, 659, 784, 1046]);
   }
@@ -178,8 +178,68 @@ const secIO = new IntersectionObserver(es => es.forEach(e => {
       $('#qcount').textContent = `${qItems.filter(x => x.classList.contains('done')).length}/${qItems.length}`;
     }, 1400);
   }
-}), { rootMargin: '-40% 0px -55% 0px' });
-secs.forEach(s => secIO.observe(s));
+}
+
+// ---------- 화면 전환 ----------
+document.documentElement.classList.add('screen');
+const SCREENS = [$('#start'), ...secs];
+let curIdx = 0;
+const wipe = document.createElement('div'); wipe.className = 'wipe'; wipe.setAttribute('aria-hidden', 'true');
+wipe.innerHTML = '<i></i>'.repeat(12) + '<b></b>';
+document.body.appendChild(wipe);
+$('#about').appendChild($('.foot'));
+const hint = document.createElement('p'); hint.className = 'stage-hint';
+hint.textContent = '숫자 0~7 · 스테이지 이동   |   PgUp / PgDn · 이전 / 다음';
+document.body.appendChild(hint);
+secs.forEach((s, i) => {
+  const nav = document.createElement('div'); nav.className = 'stage-nav';
+  const prev = i === 0 ? '타이틀' : secs[i - 1].dataset.name, next = secs[i + 1]?.dataset.name;
+  nav.innerHTML = `<button type="button" class="pbtn" data-go="${i}">◀ ${prev}</button><span class="sn-pos">STAGE ${String(i + 1).padStart(2, '0')} / ${String(secs.length).padStart(2, '0')}</span>` +
+    `<button type="button" class="pbtn" data-go="${i + 2}" ${next ? '' : 'disabled'}>${next ? next + ' ▶' : ''}</button>`;
+  s.appendChild(nav);
+});
+$$('[data-go]').forEach(b => b.addEventListener('click', () => go(+b.dataset.go)));
+function go(idx) { if (idx >= 0 && idx < SCREENS.length) show('#' + SCREENS[idx].id); }
+function show(target) {
+  const next = typeof target === 'string' ? $(target) : target;
+  const idx = SCREENS.indexOf(next);
+  if (idx < 0) return;
+  if (idx === curIdx && next.classList.contains('on')) { next.scrollTo({ top: 0 }); return; }
+  const back = idx < curIdx, prevEl = SCREENS[curIdx];
+  const swap = () => {
+    prevEl.classList.remove('on', 'enter');
+    next.classList.add('on'); next.scrollTop = 0;
+    next.style.setProperty('--dx', back ? '-40px' : '40px');
+    next.classList.remove('enter'); void next.offsetWidth; next.classList.add('enter');
+    curIdx = idx; setXP(idx);
+    history.replaceState(null, '', idx ? '#' + next.id : location.pathname);
+    if (next.classList.contains('sec')) arrive(next); else links.forEach(a => a.classList.remove('on'));
+    if (next.id === 'abrel') bossHP();
+  };
+  if (reduce || prevEl === next) { swap(); return; }
+  wipe.querySelector('b').textContent = idx ? `STAGE ${String(idx).padStart(2, '0')} · ${next.dataset.name}` : 'TITLE';
+  wipe.classList.remove('go'); void wipe.offsetWidth; wipe.classList.add('go');
+  beep(back ? 392 : 523, .06); beep(back ? 330 : 784, .08, 'square', .08);
+  setTimeout(swap, 260);
+}
+$('#start').classList.add('on'); setXP(0);
+// 페이지 안의 # 링크는 모두 화면 전환으로
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a || a.hasAttribute('data-start')) return;
+  e.preventDefault();
+  const h = a.getAttribute('href');
+  if (h === '#top' || h === '#start') { show('#start'); return; }
+  if (!started) start(h); else show(h);
+});
+document.addEventListener('keydown', e => {
+  if (!started || !lb.hidden || e.target.closest?.('input,textarea') || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (/^[0-7]$/.test(e.key)) { e.preventDefault(); go(+e.key); }
+  else if (e.key === 'PageDown') { e.preventDefault(); go(curIdx + 1); }
+  else if (e.key === 'PageUp') { e.preventDefault(); go(curIdx - 1); }
+});
+// 주소에 스테이지가 있으면 그 화면으로 바로
+if (location.hash && SCREENS.some(s => '#' + s.id === location.hash)) setTimeout(() => start(location.hash), 0);
 
 $('#qbtn').addEventListener('click', e => {
   const o = document.body.classList.toggle('q-open'); e.currentTarget.setAttribute('aria-expanded', o);
@@ -277,9 +337,8 @@ if (sv) {
   $('#svprev').addEventListener('click', () => go(cur - 1));
   $('#svnext').addEventListener('click', () => go(cur + 1));
   document.addEventListener('keydown', e => {
-    if (!started || !lb.hidden || e.target.closest('input,textarea')) return;
-    const r = sv.getBoundingClientRect();
-    if (r.top > innerHeight * .7 || r.bottom < innerHeight * .3) return;
+    if (!started || !lb.hidden || e.target.closest?.('input,textarea')) return;
+    if (!$('#sena').classList.contains('on')) return;
     if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
   });
