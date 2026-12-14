@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://rex-dino-0305.github.io/portfolio/img/q_town.jpg">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body class="booting">
 
@@ -83,7 +83,7 @@
         <div><dt>RAID</dt><dd><b>익스트림 나이트메어</b><span>로스트아크 카제로스 2막 최고 난이도 클리어</span></dd></div>
         <div><dt>BUILD</dt><dd><b>필드 18 · 도시 7</b><span>테스트 반응을 계기로 연 쿼터뷰 클릭 이동 맵</span></dd></div>
         <div><dt>DATA</dt><dd><b>289 / 300</b><span>분석 전에 찾아낸 계좌 개설 전 거래</span></dd></div>
-        <div><dt>AWARD</dt><dd><b>우수상 ×2</b><span>KB-Bridge 500시간 성적·종합프로젝트</span></dd></div>
+        <div><dt>AWARD</dt><dd><b>우수상 ×2</b><span>KB-Bridge 개인 성적 · 종합프로젝트(팀)</span></dd></div>
       </dl>
     </div>
 
@@ -133,8 +133,8 @@
     <div class="sf-grid">
       <div>
         <p class="sf-k">감성 · 전체 250건 <span class="sf-lg"><i class="n"></i>부정 <i class="p"></i>긍정 <i class="u"></i>중립</span></p>
-        <div class="sf-row"><span>기존 분류</span><div class="sf-stack"><i class="n" style="width:76.4%">191</i><i class="p" style="width:14%">35</i><i class="u" style="width:9.6%">24</i></div><b>부정 76%</b></div>
-        <div class="sf-row"><span>새 AI 분류</span><div class="sf-stack"><i class="n" style="width:58.8%">147</i><i class="p" style="width:20.8%">52</i><i class="u" style="width:20.4%">51</i></div><b>부정 59%</b></div>
+        <div class="sf-row"><span>기존 AI 라벨</span><div class="sf-stack"><i class="n" style="width:76.4%">191</i><i class="p" style="width:14%">35</i><i class="u" style="width:9.6%">24</i></div><b>부정 76%</b></div>
+        <div class="sf-row"><span>새 n-gram 모델</span><div class="sf-stack"><i class="n" style="width:58.8%">147</i><i class="p" style="width:20.8%">52</i><i class="u" style="width:20.4%">51</i></div><b>부정 59%</b></div>
         <p class="sf-note">어느 분류로 봐도 부정이 가장 많지만, 비율은 분류 방식에 따라 달라집니다.</p>
       </div>
       <div>
@@ -146,18 +146,18 @@
         <p class="sf-note">리뷰만으로 장애 원인을 확정하지 않고, 재현할 증상을 고르는 데 씁니다.</p>
       </div>
     </div>
-    <p class="sf-foot">Python · SQLite로 수집부터 보고서까지 한 번에 다시 실행 · 사람 검수 전이라 두 분류의 정답 여부는 판단하지 않았습니다</p>
+    <p class="sf-foot">기존 분류는 AI가 붙인 단일 라벨, 새 분류는 그 라벨로 학습한 n-gram 모델과 원문 패턴 · 저장한 250건으로 분류부터 보고서까지 명령 한 번 · 사람 검수 전이라 정답 여부는 판단하지 않았습니다</p>
   </div>
 
   <div class="sena-plan win">
-    <p class="win-t">개선안 3개 · 성공 지표 하나와 가드레일 하나</p>
-    <div class="sp-row sp-th"><span>개선안</span><span>무엇을 바꾸나</span><span>확인할 지표</span><span>가드레일</span></div>
+    <p class="win-t">개선안 3개 · 성공 지표와 함께 볼 조건</p>
+    <div class="sp-row sp-th"><span>개선안</span><span>무엇을 바꾸나</span><span>확인할 지표</span><span>함께 볼 것</span></div>
     <div class="sp-row"><b>A · 초월 안내</b><span>잠긴 기능에 해금 조건을, 같은 영웅 2장째를 얻는 순간 초월 쓰임새를 알려 줍니다</span><span>72시간 내 첫 초월 완료율</span><span>재료 소모 오해 문의</span></div>
     <div class="sp-row"><b>B · 다음 PvE 목표</b><span>같은 단계에서 두 번 지면 다음 PvE 목표 하나와 필요한 덱 역할을 보여 줍니다</span><span>48시간 내 첫 도전률</span><span>안내 닫기율 · 자동 전투 이용률</span></div>
     <div class="sp-row"><b>C · 상품 표기</b><span>월정액 ‘확률 +10%’의 계산 기준(상대 % / %p, 대상, 중첩)을 상품 상세에 밝힙니다</span><span>1,000명당 계산 문의</span><span>노출량 · 플랫폼 동일 기준</span></div>
     <p class="win-t sp-sub">경쟁작 비교 · 신규·복귀 지원을 접속 직후의 첫 행동으로 연결</p>
     <div class="sp-cmp">
-      <div><b>에픽세븐</b><small>2026.10.29 공지</small><p>신규 서버 성장 버프와 신규·복귀 버프 중첩</p><p class="to">→ 버프 중첩·종료 날짜를 성장 화면에 표시</p></div>
+      <div><b>에픽세븐</b><small>2026.10.29 공지</small><p>신규 서버 오픈과 정착 지원 버프</p><p class="to">→ 버프 대상·종료 날짜를 성장 화면에 표시</p></div>
       <div><b>서머너즈 워</b><small>2026.04~05 공지</small><p>12주년 신규·복귀 전용 출석과 콘텐츠 미션</p><p class="to">→ 출석 보상과 첫 콘텐츠 완료를 한 경로로</p></div>
       <div><b>붕괴: 스타레일</b><small>v4.2 · v4.7 공지</small><p>복귀 전투 캐릭터 지원, 복귀 웹 초대</p><p class="to">→ 복귀 자격과 지원 콘텐츠를 접속 직후 한 화면에</p></div>
     </div>
@@ -168,7 +168,7 @@
     <p>SQC에서는 재미가 오른 순간과 멈춘 순간을 같은 화면에 놓고 누구나 공감할 장면으로 전하겠습니다. 제 경험 하나로 결론 내지 않고, 다른 신규 유저도 같은 곳에서 막히는지 지표로 확인하는 방법까지 함께 내겠습니다.</p>
   </div>
 
-  <div class="sv win" id="sv" data-caps="[&quot;표지 · 세븐나이츠 리버스 · 소환의 재미를 다음 목표로 잇는 신규 유저 정착 전략&quot;, &quot;소환과 육성은 재미있었지만, 강화한 덱으로 다음에 무엇을 할지는 잡기 어려웠습니다&quot;, &quot;선배 사업 PM 인터뷰에서 읽은 다섯 가지 기대에 이 문서의 근거를 하나씩 붙였습니다&quot;, &quot;장르마다 무엇이 재미있었고 무엇이 불편했는지 계정 기록과 함께 남겨 왔습니다&quot;, &quot;추가 정보 없이 11-10까지 플레이하며 재미가 오른 순간과 멈춘 순간을 기록했습니다&quot;, &quot;중복 영웅은 먼저 쌓였고, 그것을 초월에 쓰는 법은 나중에 알았습니다&quot;, &quot;상성이 맞지 않자 진행이 늦어졌고, 덱의 무엇을 바꿀지는 스스로 찾아야 했습니다&quot;, &quot;쫄작은 짧게 접속하는 날에도 육성을 이어 가게 만든 장치였습니다&quot;, &quot;9월 개편부터 1.5주년 앙코르까지, 신규·복귀 지원이 단계적으로 이어졌습니다&quot;, &quot;경쟁작은 신규·복귀 지원을 접속 직후의 첫 행동으로 연결합니다&quot;, &quot;리뷰 250건을 수집부터 보고서까지 한 번에 다시 실행할 수 있게 만들었습니다&quot;, &quot;어느 분류로 봐도 부정이 가장 많지만, 비율은 분류 방식에 따라 달라집니다&quot;, &quot;운영 리뷰 74건 중 접속(37건)과 업데이트(21건) 문제가 가장 많았습니다&quot;, &quot;잠긴 기능은 조건을, 중복 영웅은 쓰임새를 얻는 순간에 알려 줍니다&quot;, &quot;같은 단계에서 두 번 지면, 다음 PvE 목표 하나와 필요한 덱 역할을 보여 줍니다&quot;, &quot;월정액의 ‘확률 +10%’가 어떻게 계산되는지 화면에 밝힙니다&quot;, &quot;접속 장애는 30분 안에 재현하고 공지하며, 부서별 확인 항목은 배포 전에 맞춥니다&quot;, &quot;제안마다 성공 지표 하나와 지켜야 할 가드레일 하나를 정했습니다&quot;, &quot;팀에서는 일의 흐름을 나누고 검증 기준을 세우는 역할을 맡았습니다&quot;, &quot;AI는 사실 추출과 분류 초안에 쓰고, 점수와 최종 판단은 규칙과 사람에게 남겼습니다&quot;, &quot;공식 출처, 직접 관찰, 아직 확인하지 못한 것을 나눠 적었습니다&quot;]">
+  <div class="sv win" id="sv" data-caps="[&quot;표지 · 세븐나이츠 리버스 · 소환의 재미를 다음 목표로 잇는 신규 유저 정착 전략&quot;, &quot;소환과 육성은 재미있었지만, 강화한 덱으로 다음에 무엇을 할지는 잡기 어려웠습니다&quot;, &quot;선배 사업 PM 인터뷰에서 읽은 다섯 가지 기대에 이 문서의 근거를 하나씩 붙였습니다&quot;, &quot;장르마다 무엇이 재미있었고 무엇이 불편했는지 계정 기록과 함께 남겨 왔습니다&quot;, &quot;추가 정보 없이 11-10까지 플레이하며 재미가 오른 순간과 멈춘 순간을 기록했습니다&quot;, &quot;중복 영웅은 먼저 쌓였고, 그것을 초월에 쓰는 법은 나중에 알았습니다&quot;, &quot;상성이 맞지 않자 진행이 늦어졌고, 덱의 무엇을 바꿀지는 스스로 찾아야 했습니다&quot;, &quot;쫄작은 열쇠만 충분하면 근무 중에도 육성에 도움이 되는 콘텐츠였습니다&quot;, &quot;9월 개편부터 1.5주년 앙코르까지, 신규·복귀 지원이 단계적으로 이어졌습니다&quot;, &quot;경쟁작은 신규·복귀 지원을 접속 직후의 첫 행동으로 연결합니다&quot;, &quot;저장한 리뷰 250건으로 분류부터 보고서까지 명령 한 번에 다시 만들 수 있게 했습니다&quot;, &quot;어느 분류로 봐도 부정이 가장 많지만, 비율은 분류 방식에 따라 달라집니다&quot;, &quot;운영 리뷰 74건 중 접속(37건)과 업데이트(21건) 문제가 가장 많았습니다&quot;, &quot;잠긴 기능은 조건을, 중복 영웅은 쓰임새를 얻는 순간에 알려 줍니다&quot;, &quot;같은 단계에서 두 번 지면, 다음 PvE 목표 하나와 필요한 덱 역할을 보여 줍니다&quot;, &quot;월정액의 ‘확률 +10%’가 어떻게 계산되는지 화면에 밝힙니다&quot;, &quot;접속 장애는 30분 안에 재현하고 공지하며, 부서별 확인 항목은 배포 전에 맞춥니다&quot;, &quot;제안마다 성공 지표와 함께 볼 조건을 정했습니다&quot;, &quot;팀에서는 일의 흐름을 나누고 검증 기준을 세우는 역할을 맡았습니다&quot;, &quot;AI는 사실 추출과 분류 초안에 쓰고, 점수와 최종 판단은 규칙과 사람에게 남겼습니다&quot;, &quot;공식 출처, 직접 관찰, 아직 확인하지 못한 것을 나눠 적었습니다&quot;]">
     <div class="sv-top"><p class="win-t">REPORT VIEWER</p><span class="sv-n" id="svn">01 / 21</span></div>
     <div class="sv-stage pframe"><img id="svimg" src="img/sena_p01.jpg" alt="표지 · 세븐나이츠 리버스 · 소환의 재미를 다음 목표로 잇는 신규 유저 정착 전략"></div>
     <p class="sv-cap" id="svcap">표지 · 세븐나이츠 리버스 · 소환의 재미를 다음 목표로 잇는 신규 유저 정착 전략</p>
@@ -177,7 +177,7 @@
       <button type="button" class="pbtn" id="svnext" aria-label="다음 쪽">다음 ▶</button>
       <a class="pbtn" href="files/sena_rebirth_bizpm.pdf" target="_blank" rel="noopener" data-ach="sena">▶ PDF로 보기 (21쪽)</a>
     </div>
-    <div class="sv-strip" role="list"><button type="button" class="sv-t" data-i="0" aria-label="1쪽: 표지 · 세븐나이츠 리버스 · 소환의 재미를 다음 목표로 잇는 신규 유저 정착 전략"><img src="img/sena_p01.jpg" alt="" loading="lazy"><span>01</span></button><button type="button" class="sv-t" data-i="1" aria-label="2쪽: 소환과 육성은 재미있었지만, 강화한 덱으로 다음에 무엇을 할지는 잡기 어려웠습니다"><img src="img/sena_p02.jpg" alt="" loading="lazy"><span>02</span></button><button type="button" class="sv-t" data-i="2" aria-label="3쪽: 선배 사업 PM 인터뷰에서 읽은 다섯 가지 기대에 이 문서의 근거를 하나씩 붙였습니다"><img src="img/sena_p03.jpg" alt="" loading="lazy"><span>03</span></button><button type="button" class="sv-t" data-i="3" aria-label="4쪽: 장르마다 무엇이 재미있었고 무엇이 불편했는지 계정 기록과 함께 남겨 왔습니다"><img src="img/sena_p04.jpg" alt="" loading="lazy"><span>04</span></button><button type="button" class="sv-t" data-i="4" aria-label="5쪽: 추가 정보 없이 11-10까지 플레이하며 재미가 오른 순간과 멈춘 순간을 기록했습니다"><img src="img/sena_p05.jpg" alt="" loading="lazy"><span>05</span></button><button type="button" class="sv-t" data-i="5" aria-label="6쪽: 중복 영웅은 먼저 쌓였고, 그것을 초월에 쓰는 법은 나중에 알았습니다"><img src="img/sena_p06.jpg" alt="" loading="lazy"><span>06</span></button><button type="button" class="sv-t" data-i="6" aria-label="7쪽: 상성이 맞지 않자 진행이 늦어졌고, 덱의 무엇을 바꿀지는 스스로 찾아야 했습니다"><img src="img/sena_p07.jpg" alt="" loading="lazy"><span>07</span></button><button type="button" class="sv-t" data-i="7" aria-label="8쪽: 쫄작은 짧게 접속하는 날에도 육성을 이어 가게 만든 장치였습니다"><img src="img/sena_p08.jpg" alt="" loading="lazy"><span>08</span></button><button type="button" class="sv-t" data-i="8" aria-label="9쪽: 9월 개편부터 1.5주년 앙코르까지, 신규·복귀 지원이 단계적으로 이어졌습니다"><img src="img/sena_p09.jpg" alt="" loading="lazy"><span>09</span></button><button type="button" class="sv-t" data-i="9" aria-label="10쪽: 경쟁작은 신규·복귀 지원을 접속 직후의 첫 행동으로 연결합니다"><img src="img/sena_p10.jpg" alt="" loading="lazy"><span>10</span></button><button type="button" class="sv-t" data-i="10" aria-label="11쪽: 리뷰 250건을 수집부터 보고서까지 한 번에 다시 실행할 수 있게 만들었습니다"><img src="img/sena_p11.jpg" alt="" loading="lazy"><span>11</span></button><button type="button" class="sv-t" data-i="11" aria-label="12쪽: 어느 분류로 봐도 부정이 가장 많지만, 비율은 분류 방식에 따라 달라집니다"><img src="img/sena_p12.jpg" alt="" loading="lazy"><span>12</span></button><button type="button" class="sv-t" data-i="12" aria-label="13쪽: 운영 리뷰 74건 중 접속(37건)과 업데이트(21건) 문제가 가장 많았습니다"><img src="img/sena_p13.jpg" alt="" loading="lazy"><span>13</span></button><button type="button" class="sv-t" data-i="13" aria-label="14쪽: 잠긴 기능은 조건을, 중복 영웅은 쓰임새를 얻는 순간에 알려 줍니다"><img src="img/sena_p14.jpg" alt="" loading="lazy"><span>14</span></button><button type="button" class="sv-t" data-i="14" aria-label="15쪽: 같은 단계에서 두 번 지면, 다음 PvE 목표 하나와 필요한 덱 역할을 보여 줍니다"><img src="img/sena_p15.jpg" alt="" loading="lazy"><span>15</span></button><button type="button" class="sv-t" data-i="15" aria-label="16쪽: 월정액의 ‘확률 +10%’가 어떻게 계산되는지 화면에 밝힙니다"><img src="img/sena_p16.jpg" alt="" loading="lazy"><span>16</span></button><button type="button" class="sv-t" data-i="16" aria-label="17쪽: 접속 장애는 30분 안에 재현하고 공지하며, 부서별 확인 항목은 배포 전에 맞춥니다"><img src="img/sena_p17.jpg" alt="" loading="lazy"><span>17</span></button><button type="button" class="sv-t" data-i="17" aria-label="18쪽: 제안마다 성공 지표 하나와 지켜야 할 가드레일 하나를 정했습니다"><img src="img/sena_p18.jpg" alt="" loading="lazy"><span>18</span></button><button type="button" class="sv-t" data-i="18" aria-label="19쪽: 팀에서는 일의 흐름을 나누고 검증 기준을 세우는 역할을 맡았습니다"><img src="img/sena_p19.jpg" alt="" loading="lazy"><span>19</span></button><button type="button" class="sv-t" data-i="19" aria-label="20쪽: AI는 사실 추출과 분류 초안에 쓰고, 점수와 최종 판단은 규칙과 사람에게 남겼습니다"><img src="img/sena_p20.jpg" alt="" loading="lazy"><span>20</span></button><button type="button" class="sv-t" data-i="20" aria-label="21쪽: 공식 출처, 직접 관찰, 아직 확인하지 못한 것을 나눠 적었습니다"><img src="img/sena_p21.jpg" alt="" loading="lazy"><span>21</span></button></div>
+    <div class="sv-strip" role="list"><button type="button" class="sv-t" data-i="0" aria-label="1쪽: 표지 · 세븐나이츠 리버스 · 소환의 재미를 다음 목표로 잇는 신규 유저 정착 전략"><img src="img/sena_p01.jpg" alt="" loading="lazy"><span>01</span></button><button type="button" class="sv-t" data-i="1" aria-label="2쪽: 소환과 육성은 재미있었지만, 강화한 덱으로 다음에 무엇을 할지는 잡기 어려웠습니다"><img src="img/sena_p02.jpg" alt="" loading="lazy"><span>02</span></button><button type="button" class="sv-t" data-i="2" aria-label="3쪽: 선배 사업 PM 인터뷰에서 읽은 다섯 가지 기대에 이 문서의 근거를 하나씩 붙였습니다"><img src="img/sena_p03.jpg" alt="" loading="lazy"><span>03</span></button><button type="button" class="sv-t" data-i="3" aria-label="4쪽: 장르마다 무엇이 재미있었고 무엇이 불편했는지 계정 기록과 함께 남겨 왔습니다"><img src="img/sena_p04.jpg" alt="" loading="lazy"><span>04</span></button><button type="button" class="sv-t" data-i="4" aria-label="5쪽: 추가 정보 없이 11-10까지 플레이하며 재미가 오른 순간과 멈춘 순간을 기록했습니다"><img src="img/sena_p05.jpg" alt="" loading="lazy"><span>05</span></button><button type="button" class="sv-t" data-i="5" aria-label="6쪽: 중복 영웅은 먼저 쌓였고, 그것을 초월에 쓰는 법은 나중에 알았습니다"><img src="img/sena_p06.jpg" alt="" loading="lazy"><span>06</span></button><button type="button" class="sv-t" data-i="6" aria-label="7쪽: 상성이 맞지 않자 진행이 늦어졌고, 덱의 무엇을 바꿀지는 스스로 찾아야 했습니다"><img src="img/sena_p07.jpg" alt="" loading="lazy"><span>07</span></button><button type="button" class="sv-t" data-i="7" aria-label="8쪽: 쫄작은 열쇠만 충분하면 근무 중에도 육성에 도움이 되는 콘텐츠였습니다"><img src="img/sena_p08.jpg" alt="" loading="lazy"><span>08</span></button><button type="button" class="sv-t" data-i="8" aria-label="9쪽: 9월 개편부터 1.5주년 앙코르까지, 신규·복귀 지원이 단계적으로 이어졌습니다"><img src="img/sena_p09.jpg" alt="" loading="lazy"><span>09</span></button><button type="button" class="sv-t" data-i="9" aria-label="10쪽: 경쟁작은 신규·복귀 지원을 접속 직후의 첫 행동으로 연결합니다"><img src="img/sena_p10.jpg" alt="" loading="lazy"><span>10</span></button><button type="button" class="sv-t" data-i="10" aria-label="11쪽: 저장한 리뷰 250건으로 분류부터 보고서까지 명령 한 번에 다시 만들 수 있게 했습니다"><img src="img/sena_p11.jpg" alt="" loading="lazy"><span>11</span></button><button type="button" class="sv-t" data-i="11" aria-label="12쪽: 어느 분류로 봐도 부정이 가장 많지만, 비율은 분류 방식에 따라 달라집니다"><img src="img/sena_p12.jpg" alt="" loading="lazy"><span>12</span></button><button type="button" class="sv-t" data-i="12" aria-label="13쪽: 운영 리뷰 74건 중 접속(37건)과 업데이트(21건) 문제가 가장 많았습니다"><img src="img/sena_p13.jpg" alt="" loading="lazy"><span>13</span></button><button type="button" class="sv-t" data-i="13" aria-label="14쪽: 잠긴 기능은 조건을, 중복 영웅은 쓰임새를 얻는 순간에 알려 줍니다"><img src="img/sena_p14.jpg" alt="" loading="lazy"><span>14</span></button><button type="button" class="sv-t" data-i="14" aria-label="15쪽: 같은 단계에서 두 번 지면, 다음 PvE 목표 하나와 필요한 덱 역할을 보여 줍니다"><img src="img/sena_p15.jpg" alt="" loading="lazy"><span>15</span></button><button type="button" class="sv-t" data-i="15" aria-label="16쪽: 월정액의 ‘확률 +10%’가 어떻게 계산되는지 화면에 밝힙니다"><img src="img/sena_p16.jpg" alt="" loading="lazy"><span>16</span></button><button type="button" class="sv-t" data-i="16" aria-label="17쪽: 접속 장애는 30분 안에 재현하고 공지하며, 부서별 확인 항목은 배포 전에 맞춥니다"><img src="img/sena_p17.jpg" alt="" loading="lazy"><span>17</span></button><button type="button" class="sv-t" data-i="17" aria-label="18쪽: 제안마다 성공 지표와 함께 볼 조건을 정했습니다"><img src="img/sena_p18.jpg" alt="" loading="lazy"><span>18</span></button><button type="button" class="sv-t" data-i="18" aria-label="19쪽: 팀에서는 일의 흐름을 나누고 검증 기준을 세우는 역할을 맡았습니다"><img src="img/sena_p19.jpg" alt="" loading="lazy"><span>19</span></button><button type="button" class="sv-t" data-i="19" aria-label="20쪽: AI는 사실 추출과 분류 초안에 쓰고, 점수와 최종 판단은 규칙과 사람에게 남겼습니다"><img src="img/sena_p20.jpg" alt="" loading="lazy"><span>20</span></button><button type="button" class="sv-t" data-i="20" aria-label="21쪽: 공식 출처, 직접 관찰, 아직 확인하지 못한 것을 나눠 적었습니다"><img src="img/sena_p21.jpg" alt="" loading="lazy"><span>21</span></button></div>
   </div>
   <p class="cap">← → 키로도 넘길 수 있습니다. 표지와 6쪽의 기드온 이미지는 제공받은 홍보 이미지이며, 이 문서는 지원자 개인 분석으로 넷마블 공식 자료가 아닙니다.</p>
 
@@ -406,6 +406,6 @@
 </footer>
 
 <div class="lightbox" id="lb" hidden><img alt=""><button type="button" aria-label="닫기">×</button></div>
-<script src="main.js?v=4"></script>
+<script src="main.js?v=5"></script>
 </body>
 </html>

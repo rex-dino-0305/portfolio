@@ -408,7 +408,7 @@ html.screen main>section.sec{padding-top:84px;padding-bottom:78px}
 .sf-lg{font-size:12px;color:var(--sub)}
 .sf-lg i{display:inline-block;width:10px;height:10px;margin:0 4px 0 8px;vertical-align:-1px}
 .sf-lg i.n,.sf-stack i.n{background:#C9503A}.sf-lg i.p,.sf-stack i.p{background:var(--y)}.sf-lg i.u,.sf-stack i.u{background:#8C7A66}
-.sf-row{display:grid;grid-template-columns:78px 1fr 72px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.sf-row{display:grid;grid-template-columns:108px 1fr 72px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
 .sf-row b{color:var(--y);font-weight:400;text-align:right}
 .sf-stack{display:flex;height:26px;box-shadow:0 0 0 2px var(--ln2)}
 .sf-stack i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px;color:#130E0A}
