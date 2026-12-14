@@ -104,9 +104,6 @@ document.addEventListener('keydown', e => {
     menu[sel].classList.add('sel'); menu[sel].focus(); beep(440, .04);
   } else if (e.key === 'Enter' && !e.target.closest('a,button')) { e.preventDefault(); menu[sel].click(); }
 });
-// 스크롤로 내려가도 게임이 시작된다
-// 타이틀에서 휠을 내리면 새 게임으로 들어간다
-$('#start').addEventListener('wheel', e => { if (e.deltaY > 30 && $('#start').classList.contains('on')) start('#fit'); }, { passive: true });
 
 // 점프: 게임에는 없지만 여기서는 된다
 $('.hero-sprite').addEventListener('click', e => {
@@ -153,11 +150,10 @@ function setXP(idx) {
   xpTxt.textContent = Math.round(p * 100) + '%';
 }
 function bossHP() {
-  const ab = $('#abrel'), max = ab.scrollHeight - ab.clientHeight;
-  const k = max > 0 ? Math.min(1, ab.scrollTop / max) : 1;
+  const ab = $('#abrel'), n = ab._pages ? ab._pages.length : 1;
+  const k = n > 1 ? ab._pg / (n - 1) : 1;
   $('#bosshp').style.width = ((1 - k) * 100).toFixed(0) + '%';
 }
-$('#abrel').addEventListener('scroll', bossHP, { passive: true });
 
 const lvBox = $('#lvup');
 function arrive(sec) {
@@ -180,49 +176,110 @@ function arrive(sec) {
   }
 }
 
-// ---------- 화면 전환 ----------
+// ---------- 화면 전환: 스테이지는 화면 크기의 장으로 나뉘고, 스크롤 대신 장을 넘긴다 ----------
 document.documentElement.classList.add('screen');
 const SCREENS = [$('#start'), ...secs];
 let curIdx = 0;
+const PAGED = () => innerWidth > 700 && innerHeight > 480;
 const wipe = document.createElement('div'); wipe.className = 'wipe'; wipe.setAttribute('aria-hidden', 'true');
 wipe.innerHTML = '<i></i>'.repeat(12) + '<b></b>';
 document.body.appendChild(wipe);
 $('#about').appendChild($('.foot'));
 const hint = document.createElement('p'); hint.className = 'stage-hint';
-hint.textContent = '숫자 0~7 · 스테이지 이동   |   PgUp / PgDn · 이전 / 다음';
+hint.textContent = '휠 · ↑↓ · PgUp/PgDn  장 넘기기   |   숫자 0~7  스테이지 이동';
 document.body.appendChild(hint);
+const pad2 = n => String(n).padStart(2, '0');
 secs.forEach((s, i) => {
+  const w = document.createElement('div'); w.className = 'scr-in';
+  while (s.firstChild) w.appendChild(s.firstChild);
+  s.appendChild(w); s._w = w; s._pg = 0; s._pages = [[...w.children]];
   const nav = document.createElement('div'); nav.className = 'stage-nav';
-  const prev = i === 0 ? '타이틀' : secs[i - 1].dataset.name, next = secs[i + 1]?.dataset.name;
-  nav.innerHTML = `<button type="button" class="pbtn" data-go="${i}">◀ ${prev}</button><span class="sn-pos">STAGE ${String(i + 1).padStart(2, '0')} / ${String(secs.length).padStart(2, '0')}</span>` +
-    `<button type="button" class="pbtn" data-go="${i + 2}" ${next ? '' : 'disabled'}>${next ? next + ' ▶' : ''}</button>`;
-  s.appendChild(nav);
+  nav.innerHTML = `<button type="button" class="pbtn" data-step="-1">◀ 이전</button>` +
+    `<span class="sn-pos">STAGE ${pad2(i + 1)} · ${s.dataset.name} <b class="sn-pg"></b><span class="sn-dots"></span></span>` +
+    `<button type="button" class="pbtn" data-step="1">다음 ▶</button>`;
+  s.appendChild(nav); s._nav = nav;
 });
-$$('[data-go]').forEach(b => b.addEventListener('click', () => go(+b.dataset.go)));
-function go(idx) { if (idx >= 0 && idx < SCREENS.length) show('#' + SCREENS[idx].id); }
-function show(target) {
+$$('[data-step]').forEach(b => b.addEventListener('click', () => step(+b.dataset.step)));
+
+const outerH = el => { const cs = getComputedStyle(el); return el.offsetHeight + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom); };
+const availH = s => { const cs = getComputedStyle(s); return s.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom); };
+function paginate(s) {
+  const w = s._w, kids = [...w.children];
+  kids.forEach(k => k.classList.remove('pg-off')); w.style.transform = '';
+  if (!PAGED()) { s._pages = [kids]; s._pg = 0; return; }
+  const head = kids.find(k => k.classList.contains('sec-head'));
+  const body = kids.filter(k => k !== head);
+  const avail = availH(s), hH = head ? outerH(head) : 0;
+  const pages = []; let cur = [], h = hH;
+  body.forEach(k => { const kh = outerH(k); if (cur.length && h + kh > avail) { pages.push(cur); cur = []; h = hH; } cur.push(k); h += kh; });
+  if (cur.length) pages.push(cur);
+  s._pages = pages.map(p => head ? [head, ...p] : p);
+  s._pg = Math.max(0, Math.min(s._pg, s._pages.length - 1));
+}
+function renderPage(s, anim) {
+  const w = s._w, on = new Set(s._pages[s._pg]);
+  [...w.children].forEach(k => k.classList.toggle('pg-off', !on.has(k)));
+  w.style.transform = '';
+  if (PAGED()) {
+    const avail = availH(s), h = w.scrollHeight;
+    if (h > avail) w.style.transform = `scale(${Math.max(.5, avail / h).toFixed(3)})`;
+  }
+  const n = s._pages.length;
+  s._nav.querySelector('.sn-pg').textContent = n > 1 ? `${s._pg + 1} / ${n}` : '';
+  s._nav.querySelector('.sn-dots').innerHTML = n > 1 ? s._pages.map((_, i) => `<i class="${i === s._pg ? 'on' : ''}"></i>`).join('') : '';
+  const i = secs.indexOf(s);
+  s._nav.querySelector('[data-step="-1"]').textContent = s._pg > 0 ? '◀ 이전 장' : '◀ ' + (i === 0 ? '타이틀' : secs[i - 1].dataset.name);
+  const nb = s._nav.querySelector('[data-step="1"]');
+  nb.textContent = s._pg < n - 1 ? '다음 장 ▶' : (secs[i + 1] ? secs[i + 1].dataset.name + ' ▶' : '');
+  nb.disabled = !(s._pg < n - 1 || secs[i + 1]);
+  if (anim && !reduce) { w.classList.remove('pg-in'); void w.offsetWidth; w.classList.add('pg-in'); }
+  if (s.id === 'abrel') bossHP();
+  s.style.overflowY = PAGED() ? 'hidden' : '';
+  s.scrollTop = 0;
+}
+function layout(s, anim) { if (s && s._w) { paginate(s); renderPage(s, anim); } }
+
+function go(idx, last) { if (idx >= 0 && idx < SCREENS.length) show(SCREENS[idx], last); }
+function show(target, last) {
   const next = typeof target === 'string' ? $(target) : target;
   const idx = SCREENS.indexOf(next);
   if (idx < 0) return;
-  if (idx === curIdx && next.classList.contains('on')) { next.scrollTo({ top: 0 }); return; }
+  if (idx === curIdx && next.classList.contains('on')) { if (next._w) { next._pg = 0; renderPage(next, true); } return; }
   const back = idx < curIdx, prevEl = SCREENS[curIdx];
   const swap = () => {
     prevEl.classList.remove('on', 'enter');
-    next.classList.add('on'); next.scrollTop = 0;
+    next.classList.add('on');
+    if (next._w) { next._pg = last ? 1e9 : 0; layout(next); }
     next.style.setProperty('--dx', back ? '-40px' : '40px');
     next.classList.remove('enter'); void next.offsetWidth; next.classList.add('enter');
-    curIdx = idx; setXP(idx);
-    history.replaceState(null, '', idx ? '#' + next.id : location.pathname);
+    curIdx = idx; setXP(idx); hint.hidden = idx !== 0;
+    history.replaceState(null, '', idx ? '#' + next.id : location.pathname + location.search);
     if (next.classList.contains('sec')) arrive(next); else links.forEach(a => a.classList.remove('on'));
-    if (next.id === 'abrel') bossHP();
   };
   if (reduce || prevEl === next) { swap(); return; }
-  wipe.querySelector('b').textContent = idx ? `STAGE ${String(idx).padStart(2, '0')} · ${next.dataset.name}` : 'TITLE';
+  wipe.querySelector('b').textContent = idx ? `STAGE ${pad2(idx)} · ${next.dataset.name}` : 'TITLE';
   wipe.classList.remove('go'); void wipe.offsetWidth; wipe.classList.add('go');
   beep(back ? 392 : 523, .06); beep(back ? 330 : 784, .08, 'square', .08);
   setTimeout(swap, 260);
 }
+function step(dir) {
+  if (!started) { if (dir > 0) start('#fit'); return; }
+  const s = SCREENS[curIdx];
+  if (s._pages) {
+    const n = s._pg + dir;
+    if (n >= 0 && n < s._pages.length) { s._pg = n; renderPage(s, true); beep(dir > 0 ? 587 : 494, .04); return; }
+  }
+  go(curIdx + dir, dir < 0);
+}
 $('#start').classList.add('on'); setXP(0);
+// 타이틀 화면도 한 화면에 맞춘다
+function fitStart() {
+  const si = $('.start-in'); si.style.transform = '';
+  if (!PAGED()) return;
+  const h = si.offsetHeight, av = innerHeight - 70;
+  if (h > av) si.style.transform = `scale(${Math.max(.6, av / h).toFixed(3)})`;
+}
+fitStart();
 // 페이지 안의 # 링크는 모두 화면 전환으로
 document.addEventListener('click', e => {
   const a = e.target.closest('a[href^="#"]');
@@ -235,9 +292,33 @@ document.addEventListener('click', e => {
 document.addEventListener('keydown', e => {
   if (!started || !lb.hidden || e.target.closest?.('input,textarea') || e.altKey || e.ctrlKey || e.metaKey) return;
   if (/^[0-7]$/.test(e.key)) { e.preventDefault(); go(+e.key); }
-  else if (e.key === 'PageDown') { e.preventDefault(); go(curIdx + 1); }
-  else if (e.key === 'PageUp') { e.preventDefault(); go(curIdx - 1); }
+  else if (e.key === 'PageDown' || e.key === 'ArrowDown' || (e.key === ' ' && !e.target.closest?.('a,button'))) { e.preventDefault(); step(1); }
+  else if (e.key === 'PageUp' || e.key === 'ArrowUp') { e.preventDefault(); step(-1); }
 });
+// 휠 한 번 = 한 장
+let wheelLock = 0, wheelAcc = 0;
+addEventListener('wheel', e => {
+  if (!PAGED() || !lb.hidden || e.ctrlKey) return;
+  e.preventDefault();
+  const now = Date.now();
+  if (now < wheelLock) return;
+  wheelAcc += e.deltaY;
+  if (Math.abs(wheelAcc) < 40) return;
+  step(wheelAcc > 0 ? 1 : -1); wheelAcc = 0; wheelLock = now + 650;
+}, { passive: false });
+// 터치: 위아래로 밀어 장 넘기기
+let ty = null;
+addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, { passive: true });
+addEventListener('touchend', e => {
+  if (ty === null || !PAGED()) return;
+  const d = ty - e.changedTouches[0].clientY; ty = null;
+  if (Math.abs(d) > 60) step(d > 0 ? 1 : -1);
+}, { passive: true });
+// 창 크기·그림 로딩이 바뀌면 다시 나눈다
+let rzT;
+const relayout = () => { clearTimeout(rzT); rzT = setTimeout(() => { fitStart(); layout(SCREENS[curIdx]); }, 120); };
+addEventListener('resize', relayout);
+$$('main img').forEach(im => { if (!im.complete) im.addEventListener('load', () => { if (im.closest('section.on')) relayout(); }, { once: true }); });
 // 주소에 스테이지가 있으면 그 화면으로 바로
 if (location.hash && SCREENS.some(s => '#' + s.id === location.hash)) setTimeout(() => start(location.hash), 0);
 
