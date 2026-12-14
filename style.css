@@ -466,3 +466,9 @@ html.screen main>section{contain:layout paint}
 /* 데이터 검증 카드 4장: 2×2 */
 #data .cards{grid-template-columns:repeat(2,1fr)}
 @media (max-width:700px){#data .cards{grid-template-columns:1fr}}
+.big.sm{font-size:26px}
+.big small{font-family:var(--f);font-size:13px;color:var(--sub);text-shadow:none;margin-left:10px}
+.ac-list{margin:0;font-size:13px;line-height:1.6}
+.ac-list div{display:grid;grid-template-columns:70px 1fr;gap:8px;padding:5px 0;border-top:2px dashed var(--ln2)}
+.ac-list dt{color:var(--y2)}
+.ac-list dd{margin:0;color:var(--sub)}
