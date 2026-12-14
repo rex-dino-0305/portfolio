@@ -59,7 +59,7 @@ $('#snd').addEventListener('click', e => {
 
 // ---------- 업적 · 골드 ----------
 const ACH = {
-  start: '게임 시작', slider: '전후 비교 완료', pdf: '공략집 열람', zoom: '자세히 들여다보기',
+  start: '게임 시작', sena: '세나 리포트 열람', slider: '전후 비교 완료', pdf: '공략집 열람', zoom: '자세히 들여다보기',
   grid: '데이터 검증자', inv: '인벤토리 탐색가', jump: '점프 발견', clear: '엔딩 도달', konami: '숨겨진 업적'
 };
 const got = new Set();
@@ -258,4 +258,31 @@ document.addEventListener('keydown', e => {
 if (!reduce) {
   const rv = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); } }), { threshold: .1 });
   $$('.sec > *').forEach(el => { el.classList.add('rv'); rv.observe(el); });
+}
+
+// ---------- 세나 리포트 뷰어 ----------
+const sv = $('#sv');
+if (sv) {
+  const caps = JSON.parse(sv.dataset.caps), img = $('#svimg'), cap = $('#svcap'), num = $('#svn');
+  const th = $$('.sv-t', sv); let cur = 0; const seenP = new Set([0]);
+  const pad = n => String(n).padStart(2, '0');
+  const go = i => {
+    cur = (i + caps.length) % caps.length;
+    img.src = `img/sena_p${pad(cur + 1)}.jpg`; img.alt = caps[cur];
+    cap.textContent = caps[cur]; num.textContent = `${pad(cur + 1)} / ${caps.length}`;
+    th.forEach((t, k) => t.setAttribute('aria-current', k === cur));
+    beep(587, .04); seenP.add(cur); if (seenP.size >= 6) unlock('sena');
+  };
+  th.forEach(t => t.addEventListener('click', () => go(+t.dataset.i)));
+  $('#svprev').addEventListener('click', () => go(cur - 1));
+  $('#svnext').addEventListener('click', () => go(cur + 1));
+  document.addEventListener('keydown', e => {
+    if (!started || !lb.hidden || e.target.closest('input,textarea')) return;
+    const r = sv.getBoundingClientRect();
+    if (r.top > innerHeight * .7 || r.bottom < innerHeight * .3) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+  });
+  img.addEventListener('click', () => { lbImg.src = img.src; lbImg.alt = img.alt; lb.hidden = false; lb.querySelector('button').focus(); unlock('zoom'); });
+  th[0].setAttribute('aria-current', 'true');
 }

@@ -340,3 +340,20 @@ body.konami{animation:hue 3s linear infinite}
   .pbtn.sm{padding:3px 6px;font-size:10px;margin:2px}
   .gold{font-size:12px;gap:4px}
 }
+
+/* ===== 세나 리포트 뷰어 ===== */
+.sv{margin-top:30px;padding:22px}
+.sv-top{display:flex;justify-content:space-between;align-items:center}
+.sv-n{color:var(--y);font-size:15px}
+.sv-stage{margin-top:12px;background:#000}
+.sv-stage img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;cursor:zoom-in}
+.sv-cap{margin-top:12px;font-size:17px;line-height:1.5;min-height:1.5em}
+.sv-ctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.sv-strip{display:grid;grid-template-columns:repeat(11,1fr);gap:8px;margin-top:18px}
+.sv-t{position:relative;padding:0;border:0;background:none;cursor:pointer;box-shadow:0 0 0 2px var(--ln2)}
+.sv-t img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.sv-t span{position:absolute;left:0;bottom:0;background:rgba(0,0,0,.75);color:#fff;font-size:11px;padding:1px 4px}
+.sv-t[aria-current="true"]{box-shadow:0 0 0 3px var(--y)}
+.sv-t:hover{transform:translateY(-3px)}
+@media (max-width:900px){.sv{padding:14px}.sv-strip{grid-template-columns:repeat(7,1fr)}}
+@media (max-width:560px){.sv-strip{grid-template-columns:repeat(4,1fr)}}

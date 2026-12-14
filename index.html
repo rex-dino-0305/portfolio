@@ -27,7 +27,7 @@
     <div class="bar xp"><i>EXP</i><span><s id="xpfill"></s></span><b id="xptxt">0%</b></div>
   </div>
   <nav class="hud-nav" aria-label="스테이지">
-    <a href="#fit">01 의뢰</a><a href="#aitheria">02 아이테리아</a><a href="#abrel">03 공략집</a><a href="#data">04 검증</a><a href="#player">05 인벤토리</a><a href="#about">06 정보창</a>
+    <a href="#fit">01 의뢰</a><a href="#sena">02 세나</a><a href="#aitheria">03 아이테리아</a><a href="#abrel">04 공략집</a><a href="#data">05 검증</a><a href="#player">06 인벤토리</a><a href="#about">07 정보창</a>
   </nav>
   <div class="hud-r">
     <span class="gold" title="업적 보상"><i class="coin" aria-hidden="true"></i><b id="gold">0</b></span>
@@ -38,9 +38,10 @@
 
 <!-- 퀘스트 추적 -->
 <aside class="quest win" id="quest" aria-label="퀘스트 목록">
-  <p class="win-t">QUEST <span id="qcount">0/6</span></p>
+  <p class="win-t">QUEST <span id="qcount">0/7</span></p>
   <ol>
     <li data-q="fit">의뢰서 읽기</li>
+    <li data-q="sena">세나 리포트</li>
     <li data-q="aitheria">아이테리아 패치노트</li>
     <li data-q="abrel">보스 공략집</li>
     <li data-q="data">데이터 검증</li>
@@ -88,7 +89,8 @@
 
     <nav class="menu" aria-label="시작 메뉴">
       <a class="mi" href="#fit" data-start>새 게임 <small>처음부터 보기</small></a>
-      <a class="mi" href="#aitheria" data-start>이어하기 <small>대표 프로젝트로</small></a>
+      <a class="mi" href="#sena" data-start>이어하기 <small>세븐나이츠 리버스 분석으로</small></a>
+      <a class="mi" href="files/sena_rebirth_bizpm.pdf" target="_blank" rel="noopener" data-ach="sena">세나 리포트 PDF <small>사업PM 분석 21쪽</small></a>
       <a class="mi" href="files/abrelshud_reverse_design.pdf" target="_blank" rel="noopener" data-ach="pdf">공략집 PDF <small>역기획서 15쪽</small></a>
     </nav>
     <p class="press blink">PRESS START · ENTER</p>
@@ -100,19 +102,54 @@
   <div class="sec-head"><span class="stage">STAGE 01</span><h2>의뢰 게시판 · 공고가 찾는 사람, 이렇게 증명합니다</h2></div>
   <div class="board win">
     <div class="q-row q-th"><span>구분</span><span>의뢰 내용 (공고 요건)</span><span>완료 근거</span><span>보상 위치</span></div>
-    <div class="q-row"><span class="tagp main">메인</span><span>국내외 게임 및 게임 시장에 대한 관심과 이해</span><span>로스트아크 직업 14개 캐릭터 · 롤 챔피언 157개 숙련도 · TFT 세트 9~18 연속 · 상자에서 배틀 패스로 바뀐 과금을 결제한 유저로 경험</span><a href="#player">STAGE 05</a></div>
-    <div class="q-row"><span class="tagp main">메인</span><span>AI 도구를 업무와 학습에 적극 활용</span><span>Claude Code·GPT로 MMORPG 2D 프로토타입을 구현하게 하고, 무엇을 만들지와 결과 확인은 직접</span><a href="#aitheria">STAGE 02</a></div>
-    <div class="q-row"><span class="tagp main">메인</span><span>새로운 지식을 빠르게 익히고 적용</span><span>웹 3D 시제품을 76분 직접 플레이해 29건을 짚은 뒤 2D로 방향을 바꿔, 레벨 1~45 첫 구간을 AI 도구로 구현하게 함</span><a href="#aitheria">STAGE 02</a></div>
-    <div class="q-row"><span class="tagp main">메인</span><span>분석적 사고와 원활한 커뮤니케이션</span><span>거래 300건 중 289건이 계좌 개설 전 거래임을 찾아 시계열 그래프로 팀을 설득, 발표 주제를 바꿈</span><a href="#data">STAGE 04</a></div>
-    <div class="q-row"><span class="tagp sub">우대</span><span>게임 관련 프로젝트 경험</span><span>로스트아크 아브렐슈드 하드 역기획서 15쪽 · MMORPG 「아이테리아」 기획과 2D 프로토타입</span><a href="#abrel">STAGE 03</a></div>
-    <div class="q-row"><span class="tagp sub">우대</span><span>업무 자동화, 데이터 분석</span><span>n8n 공시 수집·채점·알림 워크플로 v1→v9 · 사업보고서 120,996칸 원문 대조 99.5% 일치</span><a href="#data">STAGE 04</a></div>
-    <div class="q-row"><span class="tagp sub">우대</span><span>외국어 커뮤니케이션 역량</span><span>TOEIC Speaking 150점(IH)</span><a href="#about">STAGE 06</a></div>
+    <div class="q-row"><span class="tagp hot">업무</span><span>서비스 지표 및 유저 피드백 분석을 통한 콘텐츠·서비스 개선안 도출</span><span>세븐나이츠 리버스를 추가 정보 없이 11-10까지 플레이하고 App Store 리뷰 250건을 분석해 개선안 3개와 측정 지표를 정리</span><a href="#sena">STAGE 02</a></div>
+    <div class="q-row"><span class="tagp hot">업무</span><span>글로벌 시장·경쟁 게임 트렌드 분석</span><span>에픽세븐·서머너즈 워·붕괴: 스타레일의 신규·복귀 지원 공지를 비교해 세나에 적용할 점 정리</span><a href="#sena">STAGE 02</a></div>
+    <div class="q-row"><span class="tagp main">메인</span><span>국내외 게임 및 게임 시장에 대한 관심과 이해</span><span>로스트아크 직업 14개 캐릭터 · 롤 챔피언 157개 숙련도 · TFT 세트 9~18 연속 · 상자에서 배틀 패스로 바뀐 과금을 결제한 유저로 경험</span><a href="#player">STAGE 06</a></div>
+    <div class="q-row"><span class="tagp main">메인</span><span>AI 도구를 업무와 학습에 적극 활용</span><span>Claude Code·GPT로 MMORPG 2D 프로토타입을 구현하게 하고, 무엇을 만들지와 결과 확인은 직접</span><a href="#aitheria">STAGE 03</a></div>
+    <div class="q-row"><span class="tagp main">메인</span><span>새로운 지식을 빠르게 익히고 적용</span><span>웹 3D 시제품을 76분 직접 플레이해 29건을 짚은 뒤 2D로 방향을 바꿔, 레벨 1~45 첫 구간을 AI 도구로 구현하게 함</span><a href="#aitheria">STAGE 03</a></div>
+    <div class="q-row"><span class="tagp main">메인</span><span>분석적 사고와 원활한 커뮤니케이션</span><span>거래 300건 중 289건이 계좌 개설 전 거래임을 찾아 시계열 그래프로 팀을 설득, 발표 주제를 바꿈</span><a href="#data">STAGE 05</a></div>
+    <div class="q-row"><span class="tagp sub">우대</span><span>게임 관련 프로젝트 경험</span><span>로스트아크 아브렐슈드 하드 역기획서 15쪽 · MMORPG 「아이테리아」 기획과 2D 프로토타입</span><a href="#abrel">STAGE 04</a></div>
+    <div class="q-row"><span class="tagp sub">우대</span><span>업무 자동화, 데이터 분석</span><span>n8n 공시 수집·채점·알림 워크플로 v1→v9 · 사업보고서 120,996칸 원문 대조 99.5% 일치</span><a href="#data">STAGE 05</a></div>
+    <div class="q-row"><span class="tagp sub">우대</span><span>외국어 커뮤니케이션 역량</span><span>TOEIC Speaking 150점(IH)</span><a href="#about">STAGE 07</a></div>
+  </div>
+</section>
+
+<!-- ===== 02 SENA ===== -->
+<section id="sena" class="sec" data-lv="3" data-name="세나 리포트">
+  <div class="sec-head"><span class="stage">STAGE 02 · MAIN QUEST</span><h2>세븐나이츠 리버스를 직접 플레이하고, 리뷰 250건으로 운영 개선안을 냈습니다</h2></div>
+
+  <div class="dlg win">
+    <p class="dlg-name">플레이 기록</p>
+    <p class="dlg-t type" data-type>소환과 육성은 재미있고 도파민이 넘쳤습니다. 그런데 강화한 덱으로 다음에 무엇을 할지는 잡기 어려웠습니다. 처음 하는 유저라면 정착할 만큼 재미있는지 보려고, 추가 정보 없이 일반 모험 11-10까지 플레이했습니다.</p>
+    <span class="dlg-next" aria-hidden="true">▼</span>
+  </div>
+
+  <dl class="item-stats win">
+    <div><dt>플레이</dt><dd>일반 모험 11-10 · 미결제</dd></div><div><dt>리뷰</dt><dd>App Store 250건</dd></div><div><dt>개선안</dt><dd>초월 안내 · 다음 PvE 목표 · 상품 표기</dd></div><div><dt>도구</dt><dd>Python · SQLite · 대시보드</dd></div>
+  </dl>
+
+  <div class="sv win" id="sv" data-caps="[&quot;표지 · 세븐나이츠 리버스 · 소환의 재미를 다음 목표로 잇는 신규 유저 정착 전략&quot;, &quot;소환과 육성은 재미있었지만, 강화한 덱으로 다음에 무엇을 할지는 잡기 어려웠습니다&quot;, &quot;선배 사업 PM 인터뷰에서 읽은 다섯 가지 기대에 이 문서의 근거를 하나씩 붙였습니다&quot;, &quot;장르마다 무엇이 재미있었고 무엇이 불편했는지 계정 기록과 함께 남겨 왔습니다&quot;, &quot;추가 정보 없이 11-10까지 플레이하며 재미가 오른 순간과 멈춘 순간을 기록했습니다&quot;, &quot;중복 영웅은 먼저 쌓였고, 그것을 초월에 쓰는 법은 나중에 알았습니다&quot;, &quot;상성이 맞지 않자 진행이 늦어졌고, 덱의 무엇을 바꿀지는 스스로 찾아야 했습니다&quot;, &quot;쫄작은 짧게 접속하는 날에도 육성을 이어 가게 만든 장치였습니다&quot;, &quot;9월 개편부터 1.5주년 앙코르까지, 신규·복귀 지원이 단계적으로 이어졌습니다&quot;, &quot;경쟁작은 신규·복귀 지원을 접속 직후의 첫 행동으로 연결합니다&quot;, &quot;리뷰 250건을 수집부터 보고서까지 한 번에 다시 실행할 수 있게 만들었습니다&quot;, &quot;어느 분류로 봐도 부정이 가장 많지만, 비율은 분류 방식에 따라 달라집니다&quot;, &quot;운영 리뷰 74건 중 접속(37건)과 업데이트(21건) 문제가 가장 많았습니다&quot;, &quot;잠긴 기능은 조건을, 중복 영웅은 쓰임새를 얻는 순간에 알려 줍니다&quot;, &quot;같은 단계에서 두 번 지면, 다음 PvE 목표 하나와 필요한 덱 역할을 보여 줍니다&quot;, &quot;월정액의 ‘확률 +10%’가 어떻게 계산되는지 화면에 밝힙니다&quot;, &quot;접속 장애는 30분 안에 재현하고 공지하며, 부서별 확인 항목은 배포 전에 맞춥니다&quot;, &quot;제안마다 성공 지표 하나와 지켜야 할 가드레일 하나를 정했습니다&quot;, &quot;팀에서는 일의 흐름을 나누고 검증 기준을 세우는 역할을 맡았습니다&quot;, &quot;AI는 사실 추출과 분류 초안에 쓰고, 점수와 최종 판단은 규칙과 사람에게 남겼습니다&quot;, &quot;공식 출처, 직접 관찰, 아직 확인하지 못한 것을 나눠 적었습니다&quot;]">
+    <div class="sv-top"><p class="win-t">REPORT VIEWER</p><span class="sv-n" id="svn">01 / 21</span></div>
+    <div class="sv-stage pframe"><img id="svimg" src="img/sena_p01.jpg" alt="표지 · 세븐나이츠 리버스 · 소환의 재미를 다음 목표로 잇는 신규 유저 정착 전략"></div>
+    <p class="sv-cap" id="svcap">표지 · 세븐나이츠 리버스 · 소환의 재미를 다음 목표로 잇는 신규 유저 정착 전략</p>
+    <div class="sv-ctl">
+      <button type="button" class="pbtn" id="svprev" aria-label="이전 쪽">◀ 이전</button>
+      <button type="button" class="pbtn" id="svnext" aria-label="다음 쪽">다음 ▶</button>
+      <a class="pbtn" href="files/sena_rebirth_bizpm.pdf" target="_blank" rel="noopener" data-ach="sena">▶ PDF로 보기 (21쪽)</a>
+    </div>
+    <div class="sv-strip" role="list"><button type="button" class="sv-t" data-i="0" aria-label="1쪽: 표지 · 세븐나이츠 리버스 · 소환의 재미를 다음 목표로 잇는 신규 유저 정착 전략"><img src="img/sena_p01.jpg" alt="" loading="lazy"><span>01</span></button><button type="button" class="sv-t" data-i="1" aria-label="2쪽: 소환과 육성은 재미있었지만, 강화한 덱으로 다음에 무엇을 할지는 잡기 어려웠습니다"><img src="img/sena_p02.jpg" alt="" loading="lazy"><span>02</span></button><button type="button" class="sv-t" data-i="2" aria-label="3쪽: 선배 사업 PM 인터뷰에서 읽은 다섯 가지 기대에 이 문서의 근거를 하나씩 붙였습니다"><img src="img/sena_p03.jpg" alt="" loading="lazy"><span>03</span></button><button type="button" class="sv-t" data-i="3" aria-label="4쪽: 장르마다 무엇이 재미있었고 무엇이 불편했는지 계정 기록과 함께 남겨 왔습니다"><img src="img/sena_p04.jpg" alt="" loading="lazy"><span>04</span></button><button type="button" class="sv-t" data-i="4" aria-label="5쪽: 추가 정보 없이 11-10까지 플레이하며 재미가 오른 순간과 멈춘 순간을 기록했습니다"><img src="img/sena_p05.jpg" alt="" loading="lazy"><span>05</span></button><button type="button" class="sv-t" data-i="5" aria-label="6쪽: 중복 영웅은 먼저 쌓였고, 그것을 초월에 쓰는 법은 나중에 알았습니다"><img src="img/sena_p06.jpg" alt="" loading="lazy"><span>06</span></button><button type="button" class="sv-t" data-i="6" aria-label="7쪽: 상성이 맞지 않자 진행이 늦어졌고, 덱의 무엇을 바꿀지는 스스로 찾아야 했습니다"><img src="img/sena_p07.jpg" alt="" loading="lazy"><span>07</span></button><button type="button" class="sv-t" data-i="7" aria-label="8쪽: 쫄작은 짧게 접속하는 날에도 육성을 이어 가게 만든 장치였습니다"><img src="img/sena_p08.jpg" alt="" loading="lazy"><span>08</span></button><button type="button" class="sv-t" data-i="8" aria-label="9쪽: 9월 개편부터 1.5주년 앙코르까지, 신규·복귀 지원이 단계적으로 이어졌습니다"><img src="img/sena_p09.jpg" alt="" loading="lazy"><span>09</span></button><button type="button" class="sv-t" data-i="9" aria-label="10쪽: 경쟁작은 신규·복귀 지원을 접속 직후의 첫 행동으로 연결합니다"><img src="img/sena_p10.jpg" alt="" loading="lazy"><span>10</span></button><button type="button" class="sv-t" data-i="10" aria-label="11쪽: 리뷰 250건을 수집부터 보고서까지 한 번에 다시 실행할 수 있게 만들었습니다"><img src="img/sena_p11.jpg" alt="" loading="lazy"><span>11</span></button><button type="button" class="sv-t" data-i="11" aria-label="12쪽: 어느 분류로 봐도 부정이 가장 많지만, 비율은 분류 방식에 따라 달라집니다"><img src="img/sena_p12.jpg" alt="" loading="lazy"><span>12</span></button><button type="button" class="sv-t" data-i="12" aria-label="13쪽: 운영 리뷰 74건 중 접속(37건)과 업데이트(21건) 문제가 가장 많았습니다"><img src="img/sena_p13.jpg" alt="" loading="lazy"><span>13</span></button><button type="button" class="sv-t" data-i="13" aria-label="14쪽: 잠긴 기능은 조건을, 중복 영웅은 쓰임새를 얻는 순간에 알려 줍니다"><img src="img/sena_p14.jpg" alt="" loading="lazy"><span>14</span></button><button type="button" class="sv-t" data-i="14" aria-label="15쪽: 같은 단계에서 두 번 지면, 다음 PvE 목표 하나와 필요한 덱 역할을 보여 줍니다"><img src="img/sena_p15.jpg" alt="" loading="lazy"><span>15</span></button><button type="button" class="sv-t" data-i="15" aria-label="16쪽: 월정액의 ‘확률 +10%’가 어떻게 계산되는지 화면에 밝힙니다"><img src="img/sena_p16.jpg" alt="" loading="lazy"><span>16</span></button><button type="button" class="sv-t" data-i="16" aria-label="17쪽: 접속 장애는 30분 안에 재현하고 공지하며, 부서별 확인 항목은 배포 전에 맞춥니다"><img src="img/sena_p17.jpg" alt="" loading="lazy"><span>17</span></button><button type="button" class="sv-t" data-i="17" aria-label="18쪽: 제안마다 성공 지표 하나와 지켜야 할 가드레일 하나를 정했습니다"><img src="img/sena_p18.jpg" alt="" loading="lazy"><span>18</span></button><button type="button" class="sv-t" data-i="18" aria-label="19쪽: 팀에서는 일의 흐름을 나누고 검증 기준을 세우는 역할을 맡았습니다"><img src="img/sena_p19.jpg" alt="" loading="lazy"><span>19</span></button><button type="button" class="sv-t" data-i="19" aria-label="20쪽: AI는 사실 추출과 분류 초안에 쓰고, 점수와 최종 판단은 규칙과 사람에게 남겼습니다"><img src="img/sena_p20.jpg" alt="" loading="lazy"><span>20</span></button><button type="button" class="sv-t" data-i="20" aria-label="21쪽: 공식 출처, 직접 관찰, 아직 확인하지 못한 것을 나눠 적었습니다"><img src="img/sena_p21.jpg" alt="" loading="lazy"><span>21</span></button></div>
+  </div>
+  <p class="cap">← → 키로도 넘길 수 있습니다. 표지와 6쪽의 기드온 이미지는 제공받은 홍보 이미지이며, 이 문서는 지원자 개인 분석으로 넷마블 공식 자료가 아닙니다.</p>
+
+  <div class="next win">
+    <p class="win-t">NEXT QUEST · 넷마블 사업PM에서는</p>
+    <p>SQC에서는 재미가 오른 순간과 멈춘 순간을 같은 화면에 놓고 누구나 공감할 장면으로 전하겠습니다. 제 경험 하나로 결론 내지 않고, 다른 신규 유저도 같은 곳에서 막히는지 지표로 확인하는 방법까지 함께 내겠습니다.</p>
   </div>
 </section>
 
 <!-- ===== 02 AITHERIA ===== -->
-<section id="aitheria" class="sec" data-lv="3" data-name="아이테리아">
-  <div class="sec-head"><span class="stage">STAGE 02 · MAIN QUEST</span><h2>MMORPG 기획을 플레이할 수 있게 만들고, 테스트 반응으로 이동 방식을 바꿨습니다</h2></div>
+<section id="aitheria" class="sec" data-lv="4" data-name="아이테리아">
+  <div class="sec-head"><span class="stage">STAGE 03 · SIDE QUEST</span><h2>MMORPG 기획을 플레이할 수 있게 만들고, 테스트 반응으로 이동 방식을 바꿨습니다</h2></div>
 
   <div class="dlg win">
     <p class="dlg-name">「아이테리아」</p>
@@ -172,8 +209,8 @@
 </section>
 
 <!-- ===== 03 ABREL ===== -->
-<section id="abrel" class="sec" data-lv="4" data-name="보스 공략집">
-  <div class="sec-head"><span class="stage">STAGE 03 · BOSS</span><h2>수십 번 트라이한 레이드를 역기획서 15쪽으로 풀었습니다</h2></div>
+<section id="abrel" class="sec" data-lv="5" data-name="보스 공략집">
+  <div class="sec-head"><span class="stage">STAGE 04 · BOSS</span><h2>수십 번 트라이한 레이드를 역기획서 15쪽으로 풀었습니다</h2></div>
 
   <div class="boss win">
     <div class="boss-top"><span class="boss-name">카제로스 레이드 2막 · 아브렐슈드 (하드)</span><span class="boss-st">CLEAR · 익스트림 나이트메어</span></div>
@@ -204,8 +241,8 @@
 </section>
 
 <!-- ===== 04 DATA ===== -->
-<section id="data" class="sec" data-lv="5" data-name="데이터 검증">
-  <div class="sec-head"><span class="stage">STAGE 04 · PUZZLE</span><h2>분석보다 먼저, 숫자가 말이 되는지 확인합니다</h2></div>
+<section id="data" class="sec" data-lv="6" data-name="데이터 검증">
+  <div class="sec-head"><span class="stage">STAGE 05 · PUZZLE</span><h2>분석보다 먼저, 숫자가 말이 되는지 확인합니다</h2></div>
 
   <div class="grid-game win">
     <div class="gg-head">
@@ -243,8 +280,8 @@
 </section>
 
 <!-- ===== 05 PLAYER ===== -->
-<section id="player" class="sec" data-lv="6" data-name="인벤토리">
-  <div class="sec-head"><span class="stage">STAGE 05 · INVENTORY</span><h2>장르를 가리지 않고, 하는 게임은 깊게 합니다</h2></div>
+<section id="player" class="sec" data-lv="7" data-name="인벤토리">
+  <div class="sec-head"><span class="stage">STAGE 06 · INVENTORY</span><h2>장르를 가리지 않고, 하는 게임은 깊게 합니다</h2></div>
   <p class="sec-note">유저로서 겪은 것이 사업 판단의 재료가 된다고 믿습니다. 칸을 눌러 보세요.</p>
 
   <div class="inv-wrap">
@@ -297,8 +334,8 @@
 </section>
 
 <!-- ===== 06 ABOUT ===== -->
-<section id="about" class="sec" data-lv="7" data-name="캐릭터 정보창">
-  <div class="sec-head"><span class="stage">STAGE 06 · STATUS</span><h2>캐릭터 정보창</h2></div>
+<section id="about" class="sec" data-lv="8" data-name="캐릭터 정보창">
+  <div class="sec-head"><span class="stage">STAGE 07 · STATUS</span><h2>캐릭터 정보창</h2></div>
   <div class="about">
     <dl class="cv win">
       <div><dt>교육</dt><dd><b>KB국민은행 KB-Bridge</b> AI 활용 기반 데이터 과정 500시간 · 2026.08~11<span>우수상 2회(과정 우수 성적 / 종합프로젝트 경진대회·팀장)</span></dd></div>
