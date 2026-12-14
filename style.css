@@ -462,3 +462,7 @@ html.screen .sv-t span{font-size:9px;padding:0 2px}
 
 /* 넘김 성능: 스테이지 칸마다 그리기 범위를 묶는다 */
 html.screen main>section{contain:layout paint}
+
+/* 데이터 검증 카드 4장: 2×2 */
+#data .cards{grid-template-columns:repeat(2,1fr)}
+@media (max-width:700px){#data .cards{grid-template-columns:1fr}}
