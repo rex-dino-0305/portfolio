@@ -89,7 +89,7 @@ body.started.q-hide .quest{opacity:0;pointer-events:none;transform:translateX(30
 .quest li.cur::after{content:"◀";position:absolute;right:0;color:var(--y);animation:blink 1s steps(2) infinite}
 
 /* ----- 알림 ----- */
-.toasts{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:150;display:flex;flex-direction:column;gap:14px;align-items:center;pointer-events:none}
+.toasts{position:fixed;right:24px;bottom:84px;z-index:150;display:flex;flex-direction:column;gap:14px;align-items:center;pointer-events:none}
 .toast{background:var(--panel);padding:10px 18px 10px 52px;font-size:13px;position:relative;min-width:280px;
   box-shadow:0 -4px 0 0 var(--y),0 4px 0 0 var(--y),-4px 0 0 0 var(--y),4px 0 0 0 var(--y);
   animation:tin .3s steps(4),tout .3s steps(4) 2.9s forwards}
@@ -97,11 +97,11 @@ body.started.q-hide .quest{opacity:0;pointer-events:none;transform:translateX(30
 .toast small{display:block;font-size:11px;color:var(--y)}
 @keyframes tin{from{transform:translateY(30px);opacity:0}}
 @keyframes tout{to{transform:translateY(20px);opacity:0}}
-.lvup{position:fixed;top:36%;left:0;right:0;z-index:140;text-align:center;pointer-events:none;opacity:0}
-.lvup b{display:block;font-family:var(--f14);font-size:56px;color:var(--y);font-weight:400;
+.lvup{position:fixed;top:74px;left:0;right:0;z-index:140;text-align:center;pointer-events:none;opacity:0}
+.lvup b{display:block;font-family:var(--f14);font-size:30px;color:var(--y);font-weight:400;
   text-shadow:4px 4px 0 #2A1A0C,-4px 4px 0 #2A1A0C,4px -4px 0 #2A1A0C,-4px -4px 0 #2A1A0C,0 8px 0 #C98A12}
 .lvup span{display:inline-block;margin-top:12px;font-size:15px;background:#2A1A0C;color:var(--ink);padding:4px 14px}
-.lvup.go{animation:lv 1.5s steps(12) forwards}
+.lvup.go{animation:lv .9s steps(8) forwards}
 @keyframes lv{0%{opacity:0;transform:scale(.6)}15%{opacity:1;transform:scale(1.1)}25%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(-30px)}}
 
 /* ----- 시작 화면 ----- */
@@ -400,3 +400,62 @@ html.screen main>section.sec{padding-top:84px;padding-bottom:78px}
   .stage-nav .pbtn{min-width:0}
 }
 @media (prefers-reduced-motion:reduce){html.screen main>section.on.enter,.wipe.go i,.wipe.go b{animation:none}}
+
+/* ===== 검토 반영: 세나 분석 결과 · 개선안 ===== */
+.sena-find,.sena-plan{margin-top:22px;padding:18px 22px}
+.sf-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:34px;margin-top:10px}
+.sf-k{font-size:14px;color:var(--y2);margin-bottom:8px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.sf-lg{font-size:12px;color:var(--sub)}
+.sf-lg i{display:inline-block;width:10px;height:10px;margin:0 4px 0 8px;vertical-align:-1px}
+.sf-lg i.n,.sf-stack i.n{background:#C9503A}.sf-lg i.p,.sf-stack i.p{background:var(--y)}.sf-lg i.u,.sf-stack i.u{background:#8C7A66}
+.sf-row{display:grid;grid-template-columns:78px 1fr 72px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.sf-row b{color:var(--y);font-weight:400;text-align:right}
+.sf-stack{display:flex;height:26px;box-shadow:0 0 0 2px var(--ln2)}
+.sf-stack i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px;color:#130E0A}
+.sf-stack i.n{color:#fff}
+.sf-bar{display:grid;grid-template-columns:78px 1fr 48px;gap:10px;align-items:center;margin:7px 0;font-size:14px}
+.sf-bar div{height:18px;background:#000;box-shadow:0 0 0 2px var(--ln2)}
+.sf-bar i{display:block;height:100%;background:var(--y)}
+.sf-bar b{font-weight:400;color:var(--ink);text-align:right}
+.sf-note{font-size:13px;color:var(--sub);margin-top:8px;line-height:1.6}
+.sf-foot{font-size:13px;color:var(--dim);margin-top:12px;border-top:2px dashed var(--ln2);padding-top:8px}
+.sp-row{display:grid;grid-template-columns:130px 2.2fr 1fr 1fr;gap:14px;align-items:center;padding:8px 2px;border-top:2px dashed var(--ln2);font-size:14px;line-height:1.55}
+.sp-row b{color:var(--y);font-weight:400}
+.sp-th{border-top:0;color:var(--dim);font-size:12px;padding-top:4px}
+.sp-sub{margin-top:16px}
+.sp-cmp{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px}
+.sp-cmp>div{padding:10px 14px;box-shadow:0 0 0 2px var(--ln2);font-size:14px;line-height:1.55}
+.sp-cmp b{color:var(--y2);font-weight:400;font-size:16px}
+.sp-cmp small{display:block;color:var(--dim);font-size:11px;margin-bottom:4px}
+.sp-cmp .to{color:var(--y);margin-top:4px}
+/* 공략집 미리보기 장 */
+.split.solo{grid-template-columns:1fr}
+.split.solo .patterns{display:grid;grid-template-columns:1fr 1fr;column-gap:30px}
+.abrel-view{display:grid;grid-template-columns:1.5fr 1fr;gap:22px;align-items:start;margin-top:8px}
+.abrel-view figure{margin:0}
+.abrel-view .strip{grid-template-columns:repeat(3,1fr);margin-top:0;gap:8px}
+/* 의뢰 게시판 촘촘하게 */
+html.screen .q-row{padding:7px 4px}
+/* 세나 뷰어: 한 장에 들어가게 */
+html.screen .sv-stage img{height:min(46vh,560px);width:auto;max-width:100%;margin:0 auto}
+html.screen .sv-strip{grid-template-columns:repeat(21,1fr);gap:5px}
+html.screen .sv-t span{font-size:9px;padding:0 2px}
+/* 둘째 장부터 머리말 한 줄 */
+.sec-head.mini{margin-bottom:14px;display:flex;align-items:center;gap:14px}
+.sec-head.mini .stage{margin:0;flex:none}
+.sec-head.mini h2{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--sub)}
+/* 타이틀 주 버튼 */
+.mi.main{color:#2A1A0C;background:var(--y);font-size:19px}
+.mi.main small{color:#5A3A1C}
+.mi.main::before,.mi.main:hover::before{content:"▶";position:absolute;left:6px;color:#2A1A0C;animation:none}
+.press small{letter-spacing:0;color:var(--sub);font-size:12px}
+/* 목차 */
+.toc{position:fixed;inset:0;z-index:170;background:rgba(0,0,0,.78);display:grid;place-items:center;padding:20px}
+.toc[hidden]{display:none}
+.toc-in{width:min(760px,100%);max-height:88vh;overflow:auto;padding:22px 26px}
+.toc ol{list-style:none;margin:12px 0 16px}
+.toc li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:9px 0;border-top:2px dashed var(--ln2)}
+.toc-s{width:100%;color:var(--y2);font-size:14px}
+.toc li button{background:none;border:0;color:var(--ink);font:inherit;font-size:14px;padding:3px 10px;box-shadow:0 0 0 2px var(--ln2);cursor:pointer}
+.toc li button:hover,.toc li button:focus-visible{box-shadow:0 0 0 2px var(--y);color:var(--y)}
+@media (max-width:900px){.sf-grid,.sp-cmp,.abrel-view,.split.solo .patterns{grid-template-columns:1fr}.sp-row{grid-template-columns:1fr}.sp-th{display:none}}
