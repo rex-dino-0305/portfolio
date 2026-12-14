@@ -365,19 +365,19 @@ html.screen main>section{position:absolute;inset:0;overflow-y:auto;overflow-x:hi
 html.screen main>section.sec{width:auto;margin:0;padding:96px max(22px,calc((100% - 1080px)/2)) 40px}
 html.screen main>section.on{display:block}
 html.screen main>section.start.on{display:grid}
-html.screen main>section.on.enter{animation:scrIn .5s steps(6)}
-@keyframes scrIn{from{opacity:0;transform:translateX(var(--dx,40px))}to{opacity:1;transform:none}}
+html.screen main>section.on.enter{animation:scrIn .28s cubic-bezier(.2,.7,.2,1)}
+@keyframes scrIn{from{opacity:0;transform:translate3d(var(--dx,40px),0,0)}to{opacity:1;transform:none}}
 html.screen .foot{width:auto;margin:40px 0 0}
 .wipe{position:fixed;inset:0;z-index:150;pointer-events:none;display:grid;grid-template-columns:repeat(12,1fr)}
-.wipe i{background:#130E0A;transform:scaleY(0);transform-origin:top}
-.wipe.go i{animation:wp .55s steps(5) both}
+.wipe i{background:#130E0A;transform:scaleY(0);transform-origin:top;will-change:transform}
+.wipe.go i{animation:wp .5s cubic-bezier(.6,0,.4,1) both}
 @keyframes wp{0%{transform:scaleY(0)}45%,55%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
 .wipe b{position:fixed;left:0;right:0;top:44%;text-align:center;font-family:var(--f14);font-weight:400;font-size:clamp(22px,3vw,34px);color:var(--y);opacity:0;
   text-shadow:3px 3px 0 #2A1A0C,-3px 3px 0 #2A1A0C,3px -3px 0 #2A1A0C,-3px -3px 0 #2A1A0C}
-.wipe.go b{animation:wt .55s steps(5) both}
+.wipe.go b{animation:wt .5s ease both}
 @keyframes wt{0%,25%{opacity:0}40%,70%{opacity:1}100%{opacity:0}}
 .scr-in{transform-origin:top center}
-.scr-in.pg-in{animation:pgIn .35s steps(4)}
+.scr-in.pg-in{animation:pgIn .22s ease-out}
 @keyframes pgIn{from{opacity:0}to{opacity:1}}
 .pg-off{display:none!important}
 html.screen main>section.sec{padding-top:84px;padding-bottom:78px}
@@ -459,3 +459,6 @@ html.screen .sv-t span{font-size:9px;padding:0 2px}
 .toc li button{background:none;border:0;color:var(--ink);font:inherit;font-size:14px;padding:3px 10px;box-shadow:0 0 0 2px var(--ln2);cursor:pointer}
 .toc li button:hover,.toc li button:focus-visible{box-shadow:0 0 0 2px var(--y);color:var(--y)}
 @media (max-width:900px){.sf-grid,.sp-cmp,.abrel-view,.split.solo .patterns{grid-template-columns:1fr}.sp-row{grid-template-columns:1fr}.sp-th{display:none}}
+
+/* 넘김 성능: 스테이지 칸마다 그리기 범위를 묶는다 */
+html.screen main>section{contain:layout paint}

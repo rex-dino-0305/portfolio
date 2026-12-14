@@ -252,6 +252,14 @@ function renderPage(s, anim) {
 }
 function layout(s, anim) { if (s && s._w) { paginate(s); renderPage(s, anim); } }
 
+// 다음·이전 스테이지의 그림을 쉬는 시간에 미리 풀어 둔다 (넘길 때 멈춤 방지)
+const warmed = new Set();
+function warm(i) {
+  const s = SCREENS[i]; if (!s || warmed.has(s)) return; warmed.add(s);
+  const imgs = [...s.querySelectorAll('img')].filter(im => !im.closest('.strip, .sv-strip'));
+  const run = () => imgs.forEach(im => { im.loading = 'eager'; im.decode?.().catch(() => {}); });
+  (window.requestIdleCallback || setTimeout)(run, { timeout: 1200 });
+}
 function go(idx, last) { if (idx >= 0 && idx < SCREENS.length) show(SCREENS[idx], last); }
 function show(target, last) {
   const next = typeof target === 'string' ? $(target) : target;
@@ -265,7 +273,7 @@ function show(target, last) {
     if (next._w) { next._pg = last === true ? 1e9 : (typeof last === 'number' ? last : 0); layout(next); }
     next.style.setProperty('--dx', back ? '-40px' : '40px');
     next.classList.remove('enter'); void next.offsetWidth; next.classList.add('enter');
-    curIdx = idx; setXP(idx);
+    curIdx = idx; setXP(idx); warm(idx + 1); warm(idx - 1);
     history.replaceState(null, '', idx ? '#' + next.id : location.pathname + location.search);
     if (next.classList.contains('sec')) arrive(next); else links.forEach(a => a.classList.remove('on'));
   };
@@ -373,7 +381,7 @@ if (cmp) {
 const lb = $('#lb'), lbImg = lb.querySelector('img');
 $$('.zoom img, .strip img').forEach(img => {
   img.tabIndex = 0;
-  const open = () => { lbImg.src = img.src; lbImg.alt = img.alt; lb.hidden = false; lb.querySelector('button').focus(); beep(660, .05); unlock('zoom'); };
+  const open = () => { lbImg.src = img.dataset.full || img.src; lbImg.alt = img.alt; lb.hidden = false; lb.querySelector('button').focus(); beep(660, .05); unlock('zoom'); };
   img.addEventListener('click', open);
   img.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
 });
