@@ -472,3 +472,11 @@ html.screen main>section{contain:layout paint}
 .ac-list div{display:grid;grid-template-columns:70px 1fr;gap:8px;padding:5px 0;border-top:2px dashed var(--ln2)}
 .ac-list dt{color:var(--y2)}
 .ac-list dd{margin:0;color:var(--sub)}
+
+/* 세나 직접 플레이 화면 */
+.play-shots .ps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.play-shots figure{margin:0;background:#000;border:2px solid var(--ln2)}
+.play-shots img{display:block;width:100%;aspect-ratio:2000/920;object-fit:cover;cursor:zoom-in}
+.play-shots figcaption{font-size:12px;color:var(--sub);padding:6px 8px;background:var(--panel)}
+.play-shots .ps-note{font-size:12px;color:var(--sub);margin:8px 0 0}
+@media (max-width:700px){.play-shots .ps-grid{grid-template-columns:1fr}}
