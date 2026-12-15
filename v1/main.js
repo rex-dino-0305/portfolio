@@ -274,7 +274,7 @@ function show(target, last) {
     next.style.setProperty('--dx', back ? '-40px' : '40px');
     next.classList.remove('enter'); void next.offsetWidth; next.classList.add('enter');
     curIdx = idx; setXP(idx); warm(idx + 1); warm(idx - 1);
-    history.replaceState(null, '', idx ? '#' + next.id : location.pathname + location.search);
+    history.replaceState(null, '', location.pathname + location.search + (idx ? '#' + next.id : ''));
     if (next.classList.contains('sec')) arrive(next); else links.forEach(a => a.classList.remove('on'));
   };
   if (reduce || prevEl === next) { swap(); return; }
