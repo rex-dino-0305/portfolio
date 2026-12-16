@@ -207,6 +207,18 @@ figcaption{font-size:13.5px;color:var(--ink2);line-height:1.5;margin-top:8px}
 .cmp3 .to::before{content:"→ ";color:var(--acc);font-weight:800}
 .shots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px 14px}
 
+/* 01 세나 — 리뷰 데스크 */
+.desk{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:start}
+.desk-shot{display:block}
+.desk-shot img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:top;border-radius:3px;transition:filter .3s}
+.desk-shot:hover img{filter:brightness(1.06)}
+.desk-l{list-style:none;display:grid;gap:14px}
+.desk-l li{font-size:14px;line-height:1.65;color:var(--ink2);padding-left:14px;border-left:2px solid var(--line2)}
+.desk-l a{display:block;font-size:15.5px;font-weight:800;color:var(--ink);margin-bottom:2px;transition:color .2s}
+.desk-l a::after{content:" →";color:var(--acc)}
+.desk-l a:hover{color:var(--acc)}
+.desk-t .cta{margin-top:20px}
+
 /* 리포트 뷰어 */
 .sv-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .sv-n{font-family:var(--fd);font-size:16px;font-weight:700;letter-spacing:.1em;color:var(--ink2);margin-bottom:18px}
@@ -414,7 +426,7 @@ blockquote.line{display:flex;align-items:center;flex-wrap:wrap;gap:12px;font-siz
   .meta,.meta.m3{grid-template-columns:1fr 1fr}
   .meta div{border-bottom:1px solid var(--line)}
   .meta div:nth-child(2n){border-right:0}
-  .two,.plans,.cmp3,.rules,.bm,.raid,.la,.pp,.pf{grid-template-columns:1fr}
+  .two,.plans,.cmp3,.rules,.bm,.raid,.la,.pp,.pf,.desk{grid-template-columns:1fr}
   .shots{grid-template-columns:repeat(3,minmax(0,1fr))}
   .gp{grid-template-columns:1fr 1fr}
   .bn-stats{grid-template-columns:1fr 1fr}

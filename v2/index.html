@@ -75,7 +75,7 @@
   <h3 class="sub">공고 요건 대조표</h3>
   <div class="fit" role="table" aria-label="공고 요건과 근거">
     <div class="fit-r fit-h" role="row"><span>구분</span><span>공고 요건</span><span>근거</span><span>기록</span></div>
-    <div class="fit-r" role="row" data-t="fb"><span class="tag t-main">업무</span><span>서비스 지표 및 유저 피드백 분석을 통한 콘텐츠·서비스 개선안 도출</span><span>세븐나이츠 리버스를 추가 정보 없이 11-10까지 플레이하고 App Store 리뷰 250건을 분석해 개선안 3개와 측정 지표를 정리</span><a href="#rec01">REC-01</a></div>
+    <div class="fit-r" role="row" data-t="fb"><span class="tag t-main">업무</span><span>서비스 지표 및 유저 피드백 분석을 통한 콘텐츠·서비스 개선안 도출</span><span>세븐나이츠 리버스를 12-10까지 플레이하며 막힌 곳에서 개선안 3개와 측정 지표를 내고, App Store 리뷰 250건으로 운영 이슈 대응 순서를 정리</span><a href="#rec01">REC-01</a></div>
     <div class="fit-r" role="row" data-t="mk"><span class="tag t-main">업무</span><span>글로벌 시장·경쟁 게임 트렌드 분석</span><span>에픽세븐·서머너즈 워·붕괴: 스타레일의 신규·복귀 지원 공지를 비교해 세나에 적용할 점 정리</span><a href="#rec01">REC-01</a></div>
     <div class="fit-r" role="row" data-t="pl"><span class="tag">자격</span><span>국내외 게임 및 게임 시장에 대한 관심과 이해</span><span>로스트아크 직업 14개 캐릭터 · 롤 챔피언 157개 숙련도 · TFT 세트 9~18 연속 · 상자에서 배틀 패스로 바뀐 과금을 결제한 유저로 경험</span><a href="#rec05">REC-05</a></div>
     <div class="fit-r" role="row" data-t="ai"><span class="tag">자격</span><span>AI 도구를 업무와 학습에 적극 활용</span><span>Claude Code·GPT로 MMORPG 2D 프로토타입을 구현하게 하고, 무엇을 만들지와 결과 확인은 직접 · AI가 조사한 시장 숫자 89개를 기사 원문과 대조해 66개 확인, 원문에 없는 숫자는 뺌</span><a href="#rec02">REC-02</a></div>
@@ -91,35 +91,38 @@
 <section class="sec rec" id="rec01">
   <div class="rec-h">
     <span class="code big">REC-01</span>
-    <div><p class="kind">사업PM 분석 · 대표 기록</p><h2>세븐나이츠 리버스를 12-10까지 결제 없이 플레이하고, 리뷰 250건으로 개선안 3개를 냈습니다</h2></div>
+    <div><p class="kind">사업PM 분석 · 대표 기록</p><h2>세븐나이츠 리버스를 12-10까지 결제 없이 플레이하며 개선안 3개를 냈고, 리뷰 250건으로 운영 이슈를 짚었습니다</h2></div>
   </div>
   <dl class="meta">
-    <div><dt>플레이</dt><dd>일반 모험 12-10 · 미결제 (분석은 11-10 시점)</dd></div>
+    <div><dt>플레이</dt><dd>일반 모험 12-10까지 · 미결제</dd></div>
     <div><dt>리뷰</dt><dd>App Store 250건 · 2025.11.12~2026.12.11</dd></div>
     <div><dt>개선안</dt><dd>초월 안내 · 다음 PvE 목표 · 상품 표기</dd></div>
     <div><dt>도구</dt><dd>Python · SQLite · 대시보드</dd></div>
   </dl>
-  <p class="body-l">소환과 육성은 재미있고 도파민이 넘쳤습니다. 그런데 강화한 덱으로 다음에 무엇을 할지는 잡기 어려웠습니다. 처음 하는 유저라면 정착할 만큼 재미있는지 보려고, 추가 정보 없이 일반 모험 11-10까지 플레이했습니다.</p>
+  <p class="body-l">소환과 육성은 재미있고 도파민이 넘쳤습니다. 그런데 강화한 덱으로 다음에 무엇을 할지는 잡기 어려웠습니다. 처음 하는 유저라면 정착할 만큼 재미있는지 보려고, 일반 모험 12-10까지 플레이했습니다.</p>
 
   <div class="blk">
     <p class="blk-t"><span class="code">01-A</span>리뷰 250건에서 나온 것</p>
     <div class="two">
       <div>
-        <p class="k">감성 · 전체 250건 <span class="lg"><i class="n"></i>부정 <i class="p"></i>긍정 <i class="u"></i>중립</span></p>
-        <div class="stk-r"><span>기존 AI 라벨</span><div class="stk"><i class="n" style="width:76.4%">191</i><i class="p" style="width:14%">35</i><i class="u" style="width:9.6%">24</i></div><b>부정 76%</b></div>
-        <div class="stk-r"><span>새 n-gram 모델</span><div class="stk"><i class="n" style="width:58.8%">147</i><i class="p" style="width:20.8%">52</i><i class="u" style="width:20.4%">51</i></div><b>부정 59%</b></div>
-        <p class="note">어느 분류로 봐도 부정이 가장 많지만, 비율은 분류 방식에 따라 달라집니다.</p>
+        <p class="k">감성 · 원문 전체 기준 <span class="lg"><i class="n"></i>부정 <i class="p"></i>긍정 <i class="u"></i>중립</span></p>
+<div class="stk-r"><span>전체 250건</span><div class="stk"><i class="n" style="width:78.8%">197</i><i class="p" style="width:14.4%">36</i><i class="u" style="width:6.8%;min-width:1.7em;white-space:nowrap">17</i></div><b>부정 79%</b></div>
+<div class="stk-r"><span>최근 한 달 14건</span><div class="stk"><i class="n" style="width:57.1%">8</i><i class="p" style="width:21.45%">3</i><i class="u" style="width:21.45%">3</i></div><b>부정 8건</b></div>
+<div class="stk-r"><span>별 5개 72건</span><div class="stk"><i class="n" style="width:38.9%">28</i><i class="p" style="width:48.6%">35</i><i class="u" style="width:12.5%">9</i></div><b>부정 28건</b></div>
+        <p class="note">별 5개 리뷰에도 글 내용은 부정인 리뷰가 28건 있었고, 그중 15건은 접속·오류 신고였습니다.</p>
       </div>
       <div>
-        <p class="k">운영 리뷰 74건의 세부 유형 · 기존 분류</p>
-        <div class="hb"><span>접속</span><div><i style="width:100%"></i></div><b>37건</b></div>
-        <div class="hb"><span>업데이트</span><div><i style="width:56.8%"></i></div><b>21건</b></div>
-        <div class="hb"><span>운영 정책</span><div><i style="width:45.9%"></i></div><b>17건</b></div>
-        <div class="hb"><span>버그·성능</span><div><i style="width:21.6%"></i></div><b>8건</b></div>
+        <p class="k">운영 리뷰 90건의 세부 유형 · 리뷰마다 주된 증상 하나</p>
+<div class="hb"><span>접속</span><div><i style="width:100%"></i></div><b>29건</b></div>
+<div class="hb"><span>버그·성능</span><div><i style="width:79.3%"></i></div><b>23건</b></div>
+<div class="hb"><span>업데이트</span><div><i style="width:58.6%"></i></div><b>17건</b></div>
+<div class="hb"><span>운영 정책·소통</span><div><i style="width:48.3%"></i></div><b>14건</b></div>
+<div class="hb"><span>계정</span><div><i style="width:17.2%"></i></div><b>5건</b></div>
+<div class="hb"><span>보상·이벤트</span><div><i style="width:6.9%"></i></div><b>2건</b></div>
         <p class="note">리뷰만으로 장애 원인을 확정하지 않고, 재현할 증상을 고르는 데 씁니다.</p>
       </div>
     </div>
-    <p class="foot-n">기존 분류는 AI가 붙인 단일 라벨, 새 분류는 그 라벨로 학습한 n-gram 모델과 원문 패턴입니다. 저장한 250건은 명령 한 번으로 분류부터 보고서까지 다시 만들 수 있습니다. 사람 검수 전이라 정답 여부는 판단하지 않았습니다.</p>
+    <p class="foot-n">AI가 리뷰마다 제목·본문 전체와 별점을 읽고 주제와 감성을 하나씩 붙였습니다. 저장한 250건은 명령 한 번으로 집계부터 보고서까지 다시 만들 수 있습니다. 무작위 35건을 AI 분류를 가린 채 직접 다시 판정해 보니 감성 34건(97%)이 일치했습니다.</p>
   </div>
 
   <div class="blk">
@@ -142,7 +145,7 @@
   </div>
 
   <div class="blk">
-    <p class="blk-t"><span class="code">01-D</span>직접 플레이 화면 10장 · 리포트를 쓴 뒤에도 미결제로 12-10까지 진행</p>
+    <p class="blk-t"><span class="code">01-D</span>직접 플레이 화면 10장 · 결제 없이 12-10까지 진행</p>
     <div class="shots">
       <figure class="zoom"><img decoding="async" loading="lazy" src="img/th/sena_play_12-2.jpg" data-full="img/sena_play_12-2.jpg" alt="세븐나이츠 리버스 12-2 전투 화면, 2배속"><figcaption>12-2 · 2배속 전투</figcaption></figure>
       <figure class="zoom"><img decoding="async" loading="lazy" src="img/th/sena_play_skill.jpg" data-full="img/sena_play_skill.jpg" alt="전투 중 스킬 연출 화면"><figcaption>전투 중 스킬 연출</figcaption></figure>
@@ -299,7 +302,7 @@
   <div class="tbl t4 games">
     <div class="tr th"><span>게임</span><span>장르</span><span>기록</span><span>유저로서 겪은 것</span></div>
     <div class="tr"><b>로스트아크</b><span>MMORPG · 2024.11 ~</span><span>직업이 모두 다른 캐릭터 <b>14개</b>, 전투 레벨 70 · 카제로스 레이드 익스트림 2막 <b>나이트메어</b> 클리어, The FIRST 난이도 클리어 · 서포터 직업 4개 육성</span><span>2025년 1월부터 1년 반 넘게 거의 매달 결제한 유저</span></div>
-    <div class="tr"><b>세븐나이츠 리버스</b><span>수집형 RPG</span><span>일반 모험 <b>12-10</b> 별 3개 · 영웅 도감 <b>513</b> / 1,006 · 입문 결투장 브론즈2 · 7승 3패</span><span>11-10까지 플레이하고 리포트를 썼고, 그 뒤에도 결제 없이 계속 하고 있습니다</span></div>
+    <div class="tr"><b>세븐나이츠 리버스</b><span>수집형 RPG</span><span>일반 모험 <b>12-10</b> 별 3개 · 영웅 도감 <b>513</b> / 1,006 · 입문 결투장 브론즈2 · 7승 3패</span><span>결제 없이 12-10까지 플레이하며 리포트를 썼고, 지금도 계속 하고 있습니다</span></div>
     <div class="tr"><b>리그 오브 레전드</b><span>AOS</span><span>챔피언 <b>157개</b> 숙련도</span><span></span></div>
     <div class="tr"><b>전략적 팀 전투</b><span>오토배틀러</span><span>세트 9~18 매 시즌 · 더블업 <b>다이아몬드</b></span><span></span></div>
     <div class="tr"><b>오버워치</b><span>히어로 슈터</span><span>메르시 48시간 · 아나 31시간 (빠른 대전)</span><span>무작위 전리품 상자 → 시즌 배틀 패스로 바뀐 과금을 직접 결제하며 경험 · 경쟁전 채팅이 거칠어 빠른 대전만 하는 유저</span></div>
@@ -330,6 +333,6 @@
 </footer>
 
 <div class="lightbox" id="lb" hidden><img decoding="async" alt=""><button type="button" aria-label="닫기">×</button></div>
-<script src="v2/main.js?v=20"></script>
+<script src="v2/main.js?v=23"></script>
 </body>
 </html>
