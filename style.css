@@ -482,3 +482,8 @@ blockquote.line{display:flex;align-items:center;flex-wrap:wrap;gap:12px;font-siz
   .hud,.lightbox{display:none}
   .js .rv{opacity:1;transform:none}
 }
+
+/* 07 증빙 */
+.shots.proof .fr{background:#EDE9E1}
+.shots.proof .fr img{aspect-ratio:3/4;object-fit:contain;filter:none}
+.shots.proof figcaption a{color:var(--acc);white-space:nowrap}
