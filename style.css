@@ -315,6 +315,30 @@ figcaption{font-size:13.5px;color:var(--ink2);line-height:1.5;margin-top:8px}
 .chk b{color:var(--acc);font-family:var(--fd);font-size:17px}
 .chk.goal li::before{left:16px;width:9px;height:9px;margin-top:-6px;border:2px solid var(--acc);transform:rotate(45deg)}
 
+/* 02-D 카산 기믹 */
+.gm-t{margin-top:32px;border-top:2px solid var(--acc)}
+.gm-r{display:grid;grid-template-columns:56px minmax(0,.8fr) minmax(0,2fr) minmax(0,1fr);gap:18px;align-items:center;padding:13px 14px;border-bottom:1px solid var(--line);font-size:14.5px;line-height:1.6}
+.gm-r:nth-child(odd):not(.gm-h){background:rgba(255,255,255,.018)}
+.gm-h{font-size:12.5px;font-weight:700;color:var(--ink3);padding-top:11px;padding-bottom:11px}
+.gm-r>span:nth-child(2){font-weight:700}
+.gm-r>span:nth-child(3){color:var(--ink2)}
+.gm-r:not(.gm-h)>span:nth-child(4){font-weight:700;color:var(--acc)}
+.gm-r .pill{justify-self:start}
+.gm-rules{margin-top:24px}
+.gm-sim{margin-top:16px}
+.gm-sim h4{font-size:17px;font-weight:800;line-height:1.45;margin-bottom:8px;letter-spacing:-.02em}
+.gm-sim-d{font-size:14.5px;color:var(--ink2);line-height:1.65;max-width:62em;margin-bottom:18px}
+.gm-bars{display:grid;gap:12px}
+.gb{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 120px;gap:16px;align-items:center;font-size:14.5px;font-weight:700}
+.gb small{display:block;font-size:12.5px;font-weight:500;color:var(--ink3)}
+.gb-bar{position:relative;height:14px;background:rgba(255,255,255,.05);border-radius:2px}
+.gb-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:2px}
+.gb-o{background:rgba(255,255,255,.16)}
+.gb-n{background:var(--acc)}
+.gb-v{font-family:var(--fd);color:var(--ink2)}
+.gb-v b{color:var(--acc)}
+@media (max-width:1000px){.gm-r{grid-template-columns:40px minmax(0,1fr);gap:4px 12px}.gm-r>span:nth-child(3),.gm-r>span:nth-child(4){grid-column:2}.gm-h{display:none}.gb{grid-template-columns:1fr;gap:6px}}
+
 /* 03 역기획 */
 .la{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:start}
 blockquote.line{display:flex;align-items:center;flex-wrap:wrap;gap:12px;font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.4;padding-bottom:20px;border-bottom:1px solid var(--line)}
